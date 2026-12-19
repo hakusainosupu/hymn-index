@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hakusainosupu.github.io/hymn-index/sitemap.xml
