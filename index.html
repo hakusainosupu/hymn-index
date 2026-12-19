@@ -294,6 +294,20 @@
     padding:34px 20px;text-align:center;color:var(--ink-soft);background:var(--surface);
   }
   .empty-state .big{font-family:"Noto Serif JP",serif;font-size:17px;color:var(--ink);margin-bottom:6px}
+  .empty-state .zero-hint{
+    margin:14px auto 0;max-width:640px;text-align:left;
+    font-size:13px;line-height:1.75;color:var(--ink-soft);
+    background:var(--accent-soft);border:1px solid var(--line);
+    border-radius:8px;padding:10px 14px;
+  }
+  .notes .term-head{font-weight:700;color:var(--ink);margin-top:10px}
+  .term-list{list-style:none;margin:4px 0 0;padding:0}
+  .term-list li{margin-top:3px;padding-left:1em;text-indent:-1em}
+  @media (min-width:820px){
+    .term-list{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+  }
+  .date-list{list-style:none;margin:6px 0 0;padding:0}
+  .date-list li{margin-top:5px;padding-left:1em;text-indent:-1em}
 
   .result-list{display:flex;flex-direction:column;gap:10px}
   .result{
@@ -456,16 +470,16 @@
             </div>
           </div>
         </div>
-        <p class="mode-note">入力した項目はすべて <strong>AND (すべて満たす)</strong> で組み合わされます。歌集はチェックしたものだけが検索対象になります (複数選べます)。「季節・ジャンル」を開くと、教派や歌集で呼び方が分かれる分類を統一語で選べます (例: アドヴェントは降臨節・待降節の両方、聖餐は聖餐式・主の晩餐も含みます)。季節とジャンルはそれぞれ1つまで選べ、両方選ぶとANDになります。もう一度押すか「指定なし」で解除できます。初行・典礼日・分類・作詞・出典・作曲・編曲・出典は、スペースで区切ると複数の語をすべて含む曲に絞り込めます。初行は漢字の表記でも、ひらがなの読みでも引けます。ひらがなで登録された初行も漢字で引けます (例: <code>主よ御許に</code> でも <code>しゅよみもとに</code> でも「主よみもとに」)。カタカナとひらがなの違いも区別しません。新撰讃美歌と旧讃美歌集4冊 (聖公会讃美歌(1891)・讃美歌1903年版第一篇・讃美歌第二篇(1910)・改訂古今聖歌集(1922)) の初行は歴史的仮名遣いのまま収録していますが、現代仮名遣いの読みでも引けます (例: <code>わがたましひよ</code> でも <code>わがたましいよ</code> でも新撰讃美歌208番、<code>けふ</code> でも <code>きょう</code> でも改訂古今聖歌集(1922)5番「けふもつゝがなく」)。TUNENAMEは長音記号・ウムラウト・アクセント記号の有無を区別しません (<code>IMAYO</code> でも <code>IMAYŌ</code> が引けます) が、<strong>カンマの有無を区別します</strong> (<code>ERHALT UNS HERR</code> と <code>ERHALT UNS, HERR</code> は別の曲として扱います)。韻律はスペースと括弧の有無を区別しない部分一致で、<code>8686</code> で <code>8686 (CM)</code> も <code>8686D (DCM)</code> も引け、<code>CM</code> でも引けます。聖句は章節まで指定でき、範囲に含まれる節でもヒットします。字体・アクセントの扱いなど詳しくは<a href="#notes">「収録範囲と注記」</a>をご覧ください。検索条件はURLに反映されるので、「リンクをコピー」で同じ検索結果を共有できます。韻律のある曲の「互換TUNEを探す」ボタンでは、その曲の韻律と完全一致する曲だけを一覧できます (韻律欄を手で編集すると、通常の部分一致に戻ります)。</p>
+        <p class="mode-note">入力した項目はすべて <strong>AND (すべて満たす)</strong> で組み合わされます。歌集はチェックしたものだけが検索対象になります (複数選べます)。「季節・ジャンル」を開くと、教派や歌集で呼び方が分かれる分類を統一語で選べます (例: アドヴェントは降臨節・待降節の両方、聖餐は聖餐式・主の晩餐も含みます)。季節とジャンルはそれぞれ1つまで選べ、両方選ぶとANDになります。もう一度押すか「指定なし」で解除できます。初行・典礼日・分類・作詞・出典・作曲・編曲・出典は、スペースで区切ると複数の語をすべて含む曲に絞り込めます。初行は漢字の表記でも、ひらがなの読みでも引けます。ひらがなで登録された初行も漢字で引けます (例: <code>主よ御許に</code> でも <code>しゅよみもとに</code> でも「主よみもとに」)。カタカナとひらがなの違いも区別しません。新撰讃美歌と旧讃美歌集4冊 (聖公会讃美歌(1891)・讃美歌1903年版第一篇・讃美歌第二篇(1910)・改訂古今聖歌集(1922)) の初行は歴史的仮名遣いのまま収録していますが、現代仮名遣いの読みでも引けます (例: <code>わがたましひよ</code> でも <code>わがたましいよ</code> でも新撰讃美歌208番、<code>けふ</code> でも <code>きょう</code> でも改訂古今聖歌集(1922)5番「けふもつゝがなく」。語中の歴史的仮名遣いの「を」は「お」でも引けます)。TUNENAMEは長音記号・ウムラウト・アクセント記号の有無を区別しません (<code>IMAYO</code> でも <code>IMAYŌ</code> が引けます) が、<strong>カンマの有無を区別します</strong> (<code>ERHALT UNS HERR</code> と <code>ERHALT UNS, HERR</code> は別の曲として扱います)。韻律はスペースと括弧の有無を区別しない部分一致で、<code>8686</code> で <code>8686 (CM)</code> も <code>8686D (DCM)</code> も引けます。略称でも引け、<code>LM</code> は <code>8888</code>、<code>CM</code> は <code>8686</code>、<code>SM</code> は <code>6686</code> の曲 (略称の付いていない表記の曲も含みます) がヒットします。聖句は章節まで指定でき、範囲に含まれる節でもヒットします。字体・アクセントの扱いなど詳しくは<a href="#notes">「収録範囲と注記」</a>をご覧ください。検索条件はURLに反映されるので、「リンクをコピー」で同じ検索結果を共有できます。韻律のある曲の「互換TUNEを探す」ボタンでは、その曲の韻律と完全一致する曲だけを一覧できます (韻律欄を手で編集すると、通常の部分一致に戻ります)。</p>
         <div class="cond-actions"><span class="copy-status" id="copyStatus" aria-live="polite"></span><button type="button" class="copy-btn" id="copyLinkBtn">リンクをコピー</button><button type="button" class="reset-btn" id="resetBtn">条件をすべてクリア</button></div>
       </section>
 
       <div class="results-head" id="resultsHead" tabindex="-1" hidden>
-        <span class="count"><span class="num" id="hitNum">0</span> 件ヒット</span>
+        <span class="count"><span class="num" id="hitNum"></span> 件ヒット</span>
         <span id="hitDetail" style="color:var(--ink-soft);font-size:13.5px"></span>
       </div>
       <div class="cap-note" id="capNote" hidden></div>
-      <div id="results"></div>
+      <div id="results"><div class="empty-state"><p class="big">検索条件を入力してください</p><p>TUNENAME・韻律・初行・典礼日 / 分類・季節・ジャンル・番号・作詞・出典・作曲・編曲・出典・聖句・歌集を組み合わせて、18の歌集を横断して探せます。<br>歌集のチェックを絞るだけでも、その歌集の収録曲を一覧できます。</p></div></div>
     </main>
 
     <aside>
@@ -479,18 +493,64 @@
 
   <section class="notes" id="notes" aria-label="収録範囲と注記">
     <h2>収録範囲と注記</h2>
-    <p><strong>最終更新: 2026年12月16日</strong> (18歌集・全10,960件。注記は共通事項と歌集ごとの差分に分けて書いています)</p>
+    <p><strong>最終更新: 2026年12月20日</strong> (18歌集・全10,960件。収録データ自体は2026年12月16日時点のままで、20日は注記と検索の見やすさの改善です。注記は共通事項と歌集ごとの差分に分けて書いています)</p>
 
     <h3>共通事項</h3>
     <ul class="note-list">
       <li><strong>検索:</strong> 入力した項目はすべてAND (すべて満たす) で組み合わされます。初行・典礼日・分類・作詞・出典・作曲・編曲・出典は、スペースで区切ると複数の語をすべて含む曲に絞り込めます。季節とジャンルはそれぞれ1つまで選べ、両方選ぶとANDになります。</li>
       <li><strong>照合の吸収:</strong> 作詞・出典と作曲・編曲・出典は大文字・小文字とアクセント記号の有無を区別しません (例: <code>Konig</code> で <code>König</code> も引けます)。TUNENAMEも大文字・小文字と長音記号・ウムラウト・アクセント記号の有無を区別しません (例: <code>IMAYO</code> でも <code>IMAYŌ</code>、<code>SCHONSTER</code> で <code>SCHÖNSTER</code>) が、<strong>カンマの有無は区別します</strong> (<code>ERHALT UNS HERR</code> と <code>ERHALT UNS, HERR</code> は別の曲)。初行・典礼日・分類・作詞・出典・作曲・編曲・出典・聖句は、漢字の字体の違い (異体字・新旧字体) も区別しません (例: <code>高田三郎</code> でも <code>髙田三郎</code> でも同じ曲)。</li>
-      <li><strong>初行:</strong> 元の表記でも、ひらがなの読みでも引け、逆にひらがなで登録された初行を漢字でも引けます (例: <code>主よ御許に</code> でも <code>しゅよみもとに</code> でも「主よみもとに」、<code>かみのみこ</code> で「神の御子は」、<code>神の御子</code> で「かみのみこみさかえと」)。検索語の漢字は辞書で読みに変換して照合するため、辞書にない漢字や読みの揺れによっては引けないことがあります。カタカナとひらがな、ゐ・ゑとい・えの違いも区別しません (例: <code>ああべつれへむ</code> で「ああベツレヘムよ」) が、助詞の「を」と「お」は区別します。読みは機械変換で付けたもののため、一部に誤読がありえます。</li>
-      <li><strong>韻律・番号・聖句:</strong> 韻律はスペースと括弧の有無を区別しない部分一致です (例: <code>8686</code> で <code>8686 (CM)</code> も <code>8686D (DCM)</code> も、<code>CM</code> でも引けます)。ただし結果の「互換TUNEを探す」ボタンから検索した場合は、その曲の韻律との完全一致 (スペースと括弧の有無は区別しません) になり、<code>8787</code> の曲からは <code>8787D</code> のような韻律の曲は出てきません。完全一致かどうかは結果の条件表示に示され、URLにも反映されます。韻律欄を手で編集すると通常の部分一致に戻ります。番号は番号そのものと一致する曲を探し、数字だけで入力すると <code>45第一譜</code>・<code>S15</code>・<code>p.15</code> のような番号の数字部分とも照合します。聖句は書名だけ (例: <code>知恵の書</code>)、書名と章 (例: <code>詩編 23</code>)、書名と章節 (例: <code>ヨハネ 15:15</code>) のいずれでも引け、章節で検索すると節範囲 (例: 15:10-20) や章をまたぐ範囲、節の列挙、章のみの参照 (例: 詩編 23) にその節が含まれる曲もヒットします。書名は部分一致で、全角コロンや書名と章節の間のスペースの有無は区別しません。</li>
-      <li><strong>季節・ジャンルの統一語:</strong> 教派や歌集で呼び方が分かれる分類を統一語で選べます。分類欄 (典礼日・分類と分類) に次の語を含む曲がヒットし、結果の表記は元のまま表示します。季節は、<strong>アドヴェント</strong> (降臨節・降臨・待降節・待降・アドベント・アドヴェント。ただし聖霊降臨は除きます)、<strong>クリスマス</strong> (降誕・クリスマス・カロル)、<strong>エピファニー</strong> (顕現・公現・現異邦)、<strong>レント</strong> (大斎・四旬・レント・受難・受苦・苦死・苦難)、<strong>イースター</strong> (復活・イースター)、<strong>昇天</strong> (昇天。ただし聖母被昇天など被昇天は除きます)、<strong>ペンテコステ</strong> (聖霊降臨・ペンテコステ)、<strong>三位一体</strong> (三位一体・三一) です。ジャンルは、<strong>賛美</strong> (賛美・讃美・讚美・讃詠・讚詠)、<strong>祈り</strong> (祈り・祈祷・祈禱)、<strong>信頼</strong>、<strong>信仰</strong>、<strong>希望</strong>、<strong>愛</strong>、<strong>救い</strong> (救い・救贖・贖罪・拯救)、<strong>献身</strong>、<strong>頌栄</strong> (頌栄・頌歌)、<strong>詩編</strong> (詩編・詩篇)、<strong>聖書</strong>、<strong>聖餐</strong> (聖餐式・聖餐・主の晩餐)、<strong>洗礼</strong> (洗礼・聖洗・バプテスマ。ただし洗礼者聖ヨハネは除きます)、<strong>教会</strong> (ただし教会暦は除きます)、<strong>伝道・宣教</strong>、<strong>こども</strong> (児童・こども・子ども・小児・童蒙・幼児)、<strong>青年</strong>、<strong>家庭</strong> (家庭・家族)、<strong>結婚</strong> (結婚・聖婚・婚姻)、<strong>葬儀・天国</strong> (葬儀・葬送・葬式・埋葬・天国・来世・來世)、<strong>朝・夕</strong> (朝・夕・朝夕の歌・朝の礼拝・夕の礼拝・早祷・晩祷・晩課)、<strong>収穫感謝</strong> (収穫)、<strong>新年</strong> (新年・年末・年始・除夜・歳暮・歳晩) です。分類は歌集ごとに付け方が異なるため、組み合わせによってはヒットしないこともあります。</li>
+      <li><strong>初行:</strong> 元の表記でも、ひらがなの読みでも引け、逆にひらがなで登録された初行を漢字でも引けます (例: <code>主よ御許に</code> でも <code>しゅよみもとに</code> でも「主よみもとに」、<code>かみのみこ</code> で「神の御子は」、<code>神の御子</code> で「かみのみこみさかえと」)。検索語の漢字は辞書で読みに変換して照合するため、辞書にない漢字や読みの揺れによっては引けないことがあります。カタカナとひらがな、ゐ・ゑとい・えの違いも区別しません (例: <code>ああべつれへむ</code> で「ああベツレヘムよ」) が、助詞の「を」と「お」は原則として区別します。ただし明治・大正期の5冊 (下記) は、歴史的仮名遣いの初行とは別に現代仮名遣いの読みも持っているため、語中の歴史的仮名遣いの「を」は「お」でも引けます (例: 新撰讃美歌13番「くににしをく」は「くににしおく」でもヒットします)。読みは機械変換で付けたもののため、一部に誤読がありえます。</li>
+      <li><strong>韻律・番号・聖句:</strong> 韻律はスペースと括弧の有無を区別しない部分一致です (例: <code>8686</code> で <code>8686 (CM)</code> も <code>8686D (DCM)</code> も引けます)。略称でも引けます。<code>LM</code> は <code>8888</code>・<code>8888D</code>、<code>CM</code> は <code>8686</code>・<code>8686D</code>、<code>SM</code> は <code>6686</code>・<code>6686D</code> の曲がヒットし、略称の付いていない表記や「+ Refrain」の曲も漏れません (例: <code>LM</code> で素の <code>8888</code> の曲、<code>SM</code> で <code>6686 + Refrain</code> の曲も引けます)。ただし結果の「互換TUNEを探す」ボタンから検索した場合は、その曲の韻律との完全一致 (スペースと括弧の有無は区別しません) になり、<code>8787</code> の曲からは <code>8787D</code> のような韻律の曲は出てきません。完全一致かどうかは結果の条件表示に示され、URLにも反映されます。韻律欄を手で編集すると通常の部分一致に戻ります。番号は番号そのものと一致する曲を探し、数字だけで入力すると <code>45第一譜</code>・<code>S15</code>・<code>p.15</code> のような番号の数字部分とも照合します。聖句は書名だけ (例: <code>知恵の書</code>)、書名と章 (例: <code>詩編 23</code>)、書名と章節 (例: <code>ヨハネ 15:15</code>) のいずれでも引け、章節で検索すると節範囲 (例: 15:10-20) や章をまたぐ範囲、節の列挙、章のみの参照 (例: 詩編 23) にその節が含まれる曲もヒットします。書名は部分一致で、全角コロンや書名と章節の間のスペースの有無は区別しません。</li>
+      <li><strong>季節・ジャンルの統一語:</strong> 教派や歌集で呼び方が分かれる分類を統一語で選べます。分類欄 (典礼日・分類と分類) に次の語を含む曲がヒットし、結果の表記は元のまま表示します。
+        <p class="term-head">季節</p>
+        <ul class="term-list">
+          <li><strong>アドヴェント</strong> — 降臨節・降臨・待降節・待降・アドベント・アドヴェント (ただし聖霊降臨は除きます)</li>
+          <li><strong>クリスマス</strong> — 降誕・クリスマス・カロル</li>
+          <li><strong>エピファニー</strong> — 顕現・公現・現異邦</li>
+          <li><strong>レント</strong> — 大斎・四旬・レント・受難・受苦・苦死・苦難</li>
+          <li><strong>イースター</strong> — 復活・イースター</li>
+          <li><strong>昇天</strong> — 昇天 (ただし聖母被昇天など被昇天は除きます)</li>
+          <li><strong>ペンテコステ</strong> — 聖霊降臨・ペンテコステ</li>
+          <li><strong>三位一体</strong> — 三位一体・三一</li>
+        </ul>
+        <p class="term-head">ジャンル</p>
+        <ul class="term-list">
+          <li><strong>賛美</strong> — 賛美・讃美・讚美・讃詠・讚詠</li>
+          <li><strong>祈り</strong> — 祈り・祈祷・祈禱</li>
+          <li><strong>信頼</strong></li>
+          <li><strong>信仰</strong></li>
+          <li><strong>希望</strong></li>
+          <li><strong>愛</strong> — 愛 (慈愛・友愛・兄弟愛・信望愛など「愛」を含む分類も広く拾います)</li>
+          <li><strong>救い</strong> — 救い・救贖・贖罪・拯救</li>
+          <li><strong>献身</strong></li>
+          <li><strong>頌栄</strong> — 頌栄・頌歌</li>
+          <li><strong>詩編</strong> — 詩編・詩篇</li>
+          <li><strong>聖書</strong></li>
+          <li><strong>聖餐</strong> — 聖餐式・聖餐・主の晩餐</li>
+          <li><strong>洗礼</strong> — 洗礼・聖洗・バプテスマ (ただし洗礼者聖ヨハネは除きます)</li>
+          <li><strong>教会</strong> — 教会 (ただし教会暦は除きます)</li>
+          <li><strong>伝道・宣教</strong></li>
+          <li><strong>こども</strong> — 児童・こども・子ども・小児・童蒙・幼児</li>
+          <li><strong>青年</strong></li>
+          <li><strong>家庭</strong> — 家庭・家族</li>
+          <li><strong>結婚</strong> — 結婚・聖婚・婚姻</li>
+          <li><strong>葬儀・天国</strong> — 葬儀・葬送・葬式・埋葬・天国・来世・來世</li>
+          <li><strong>朝・夕</strong> — 朝の歌・夕の歌・朝夕・朝の礼拝・夕の礼拝・早祷・晩祷・晩課・朝・夕</li>
+          <li><strong>収穫感謝</strong> — 収穫</li>
+          <li><strong>新年</strong> — 新年・年末・年始・除夜・歳暮・歳晩</li>
+        </ul>
+        分類は歌集ごとに付け方が異なるため、組み合わせによってはヒットしないこともあります。</li>
       <li><strong>入力状況の読み方:</strong> TUNENAME・作詞・作曲・聖句・韻律の入力は歌集によって大きく異なります (歌集ごとの件数は下の差分参照。全曲では作詞・出典3,891曲、作曲・編曲・出典5,438曲、聖句2,835曲、韻律3,926曲)。TUNENAMEで見つからなくても、その歌集に収録されていないとは限りません。未入力・一部のみ入力の歌集は、初行検索も併せてお使いください。作曲・編曲・出典と韻律には、TUNENAMEが一致した他歌集から反映・移入した曲を含みます (作曲は新たに反映した347曲、カトリック聖歌集のTUNENAME入力済み14曲すべてを含みます)。作詞・出典には、初行とTUNENAMEの両方が聖公会聖歌集と一致した他歌集の18曲を含みます。韻律はTUNENAMEに紐づく情報で、同じ韻律で検索すると歌詞と曲を組み替えられる互換性のあるTUNEを探せます。韻律のもとは聖公会聖歌集の曲譜韻律索引445曲分で、TUNENAMEが一致した他の歌集の832曲にも反映し、The Hymnal 1982の690曲分もTUNENAMEが一致した他の歌集の290曲に反映しています。韻律の表記は聖公会聖歌集式に統一しています。聖句の書名は、他歌集と揃えた現代の呼び方 (詩編、ローマの信徒への手紙等) に統一した歌集があります (差分参照)。</li>
-      <li><strong>明治・大正期の5冊</strong> (新撰讃美歌・聖公会讃美歌(1891)・讃美歌1903年版第一篇・讃美歌第二篇(1910)・改訂古今聖歌集(1922)、旧讃美歌集4冊は計1,487曲): いずれも国立国会図書館デジタルコレクションの公開資料から収録しました。初行は歴史的仮名遣いのまま収録し、歴史的仮名遣いのままでも、読みを現代仮名遣いに直した形でも検索できます (例: <code>わがたましいよ</code> で新撰讃美歌208番「わがたましひよ」、<code>きょう</code> で改訂古今聖歌集(1922)5番「けふもつゝがなく」。ゐ・ゑ・を・ぢ・づもい・え・お・じ・ずで引けます)。分類は原書のままです (新撰讃美歌は礼拝・朝夕・キリスト者の生活・祈禱會・讚詠文など、旧讃美歌集4冊は前編/降臨節・聖子・降誕・信徒の生涯・信頼・現異邦節・拯救など。統一語では祈禱會を「祈り」に含め、現異邦・受苦・苦死・苦難・讚美・讃詠・聖洗・童蒙・幼児・婚姻・埋葬・來世・拯救・三一も上の統一語に含めています)。作詞・出典と聖句は未入力で、作曲・編曲・出典はTUNENAMEが一致した他歌集から移入した曲のみです (旧讃美歌集4冊は計534曲で、ETENRAKUとIMAYŌ/IMAYOは移入せず空欄にしています)。旧讃美歌集4冊の韻律は計1,443曲で、表記を聖公会聖歌集式に統一しています。なお古今聖歌集1902年版と讃美歌1931年版は未収録です。明治・大正期の活字と字体・OCRのため、転記の精度がよろしくない可能性があります。気づいた点は情報提供フォームからお知らせください。</li>
-      <li><strong>データ出典:</strong> 作成者が保有する聖歌集索引の2026年12月12日時点のスナップショット (「聖歌・讃美歌 索引 (歌集横断)」歌集別索引、「The Hymnal 1982 索引」全曲索引、「Liber Usualis 索引」収録内容) をもとにしています。2026年12月14日に聖公会聖歌集と讃美歌 (1954年版) の作詞・出典と作曲・編曲・出典、TUNENAMEが一致した他の歌集705曲への作曲・編曲・出典、初行とTUNENAMEの両方が一致した他の歌集165曲への作詞・出典、典礼聖歌177曲の作曲者、讃美歌 (1954年版) 80曲への聖句を追加し、2026年12月15日に讃美歌第二編・聖歌 (総合版)・讃美歌21・古今聖歌集などの作詞・出典・作曲・編曲・出典・聖句、聖公会聖歌集とThe Hymnal 1982の韻律とその反映、作曲・編曲・出典347曲の反映、新撰讃美歌289曲と旧讃美歌集4冊1,487曲を追加し、2026年12月16日にThe Hymnal 1982の作詞718曲・作曲970曲を検索項目へ反映し、聖句49曲をHymnary.orgの外部データから追加し、讃美歌第二編219番「さやかにほしはきらめき」のTUNENAMEにHymnary.orgの正式名<code>CANTIQUE DE NOEL</code>を併記しました (本に聖句索引はなく、外部データで聖句が付いている分のみ)。歌集ごとの索引・由来は下の差分参照。元の索引ファイル自体は公開していません。</li>
+      <li><strong>明治・大正期の5冊</strong> (新撰讃美歌・聖公会讃美歌(1891)・讃美歌1903年版第一篇・讃美歌第二篇(1910)・改訂古今聖歌集(1922)、旧讃美歌集4冊は計1,487曲): いずれも国立国会図書館デジタルコレクションの公開資料から収録しました。初行は歴史的仮名遣いのまま収録し、歴史的仮名遣いのままでも、読みを現代仮名遣いに直した形でも検索できます (例: <code>わがたましいよ</code> で新撰讃美歌208番「わがたましひよ」、<code>きょう</code> で改訂古今聖歌集(1922)5番「けふもつゝがなく」。ゐ・ゑ・ぢ・づはい・え・じ・ずで引けます。助詞の「を」は原則として「お」と区別しますが、語中の歴史的仮名遣いの「を」は、現代仮名遣いの読みで「お」でも引けます (例: 新撰讃美歌13番「くににしをく」は「くににしおく」でもヒットします))。分類は原書のままです (新撰讃美歌は礼拝・朝夕・キリスト者の生活・祈禱會・讚詠文など、旧讃美歌集4冊は前編/降臨節・聖子・降誕・信徒の生涯・信頼・現異邦節・拯救など。統一語では祈禱會を「祈り」に含め、現異邦・受苦・苦死・苦難・讚美・讃詠・聖洗・童蒙・幼児・婚姻・埋葬・來世・拯救・三一も上の統一語に含めています)。作詞・出典と聖句は未入力で、作曲・編曲・出典はTUNENAMEが一致した他歌集から移入した曲のみです (旧讃美歌集4冊は計534曲で、ETENRAKUとIMAYŌ/IMAYOは移入せず空欄にしています)。旧讃美歌集4冊の韻律は計1,443曲で、表記を聖公会聖歌集式に統一しています。なお古今聖歌集1902年版と讃美歌1931年版は未収録です。明治・大正期の活字と字体・OCRのため、転記の精度がよろしくない可能性があります。気づいた点は情報提供フォームからお知らせください。</li>
+      <li><strong>データ出典:</strong>
+        <ul class="date-list">
+          <li><strong>2026年12月12日:</strong> 作成者が保有する聖歌集索引のスナップショット (「聖歌・讃美歌 索引 (歌集横断)」歌集別索引、「The Hymnal 1982 索引」全曲索引、「Liber Usualis 索引」収録内容) をもとにしています。</li>
+          <li><strong>2026年12月14日:</strong> 聖公会聖歌集と讃美歌 (1954年版) の作詞・出典と作曲・編曲・出典、TUNENAMEが一致した他の歌集705曲への作曲・編曲・出典、初行とTUNENAMEの両方が一致した他の歌集165曲への作詞・出典、典礼聖歌177曲の作曲者、讃美歌 (1954年版) 80曲への聖句を追加しました。</li>
+          <li><strong>2026年12月15日:</strong> 讃美歌第二編・聖歌 (総合版)・讃美歌21・古今聖歌集などの作詞・出典・作曲・編曲・出典・聖句、聖公会聖歌集とThe Hymnal 1982の韻律とその反映、作曲・編曲・出典347曲の反映、新撰讃美歌289曲と旧讃美歌集4冊1,487曲を追加しました。</li>
+          <li><strong>2026年12月16日:</strong> The Hymnal 1982の作詞718曲・作曲970曲を検索項目へ反映し、聖句49曲をHymnary.orgの外部データから追加し、讃美歌第二編219番「さやかにほしはきらめき」のTUNENAMEにHymnary.orgの正式名<code>CANTIQUE DE NOEL</code>を併記しました (本に聖句索引はなく、外部データで聖句が付いている分のみ)。</li>
+          <li><strong>2026年12月20日:</strong> 収録データは変更せず、注記の表記 (「を」と「お」の説明など) と見やすさ (統一語とデータ出典の箇条書き化)、0件のときの未入力・一部入力の歌集のヒント表示、韻律の略称 (LM・CM・SM) での照合、初期表示を改善しました。</li>
+        </ul>
+        歌集ごとの索引・由来は下の差分参照。元の索引ファイル自体は公開していません。</li>
       <li><strong>Hymnary.orgへのリンク:</strong> 結果カードのTUNENAMEは、Hymnary.orgのTUNE検索をTUNE名の先頭で絞り込んだ結果 (題名順) へのリンクです。「<code>O HOLY NIGHT / CANTIQUE DE NOEL</code>」のように別名が併記されている場合は、名前ごとにリンクが分かれています。同名のTUNEが複数ある場合は候補が並び、1件に絞れた場合はそのTUNEのページが開きます。HymnaryにないTUNEは検索結果が空になります。<code>ERHALT UNS HERR</code> と <code>ERHALT UNS, HERR</code> のようにカンマで区別するTUNEも、Hymnary側では同じ検索結果になることがあります。</li>
       <li><strong>情報提供のお願い:</strong> フォームは間違いの指摘専用ではありません。TUNENAMEや作詞・作曲者など、索引に足りない情報の追加も歓迎します。とくに<strong>カトリック聖歌集掲載曲</strong>はTUNENAMEが14 / 324曲しか入っていないため、その曲のTUNEをご存じの方は、番号とあわせてぜひ教えてください。間違いの指摘も含め、<a href="https://docs.google.com/forms/d/e/1FAIpQLSd08--9JRIWnd3BBR9ix4_hbK_BzqlsomCdjJn0MwbBqKOmYA/viewform" target="_blank" rel="noopener">情報提供フォームはこちら</a>。</li>
     </ul>
@@ -926,6 +986,21 @@ function meterChar(c){
 }
 function normMeter(s){
   return String(s||"").split("").map(meterChar).join("");
+}
+/* Some records carry the bare meter with no abbreviation (8888, 8888D,
+   6686 + Refrain, ...), so a search for the abbreviation alone (LM / CM /
+   SM) used to miss them. For partial matching, the abbreviation is
+   appended to the normalized meter of exactly those forms (the plain
+   pattern, its D form, and either with a refrain); compound meters such
+   as 8888 : 88 or 888888 are not treated as LM. The exact-match mode of
+   the 互換TUNE button compares normMeter() only, so it is unaffected. */
+var METER_ALIASES = {"8888":"LM","8888D":"DLM","8686":"CM","8686D":"DCM","6686":"SM","6686D":"DSM"};
+function meterAlias(norm){
+  return METER_ALIASES[norm.replace(/\+REFRAIN$/, "")] || "";
+}
+function meterSearchNorm(meter){
+  var n = normMeter(meter), a = meterAlias(n);
+  return a ? n + "|" + a : n;
 }
 /* Kanji variant folding: itaiji and kyujitai/shinjitai pairs are treated
    as the same character when searching (display text is unchanged).
@@ -1438,7 +1513,11 @@ function highlightMeter(text, rawQ){
     if(ch){ map.push(k); norm += ch; }
   }
   var i = norm.indexOf(nq);
-  if(i<0) return esc(t);
+  if(i<0){
+    /* matched through the LM/CM/SM abbreviation of a bare meter */
+    return meterSearchNorm(t).indexOf(nq) >= 0
+      ? "<mark>" + esc(t) + "</mark>" : esc(t);
+  }
   var start = map[i], end = map[i+nq.length-1];
   return esc(t.slice(0,start)) + "<mark>" + esc(t.slice(start,end+1)) + "</mark>" + esc(t.slice(end+1));
 }
@@ -1687,7 +1766,7 @@ function matches(r){
        so 8787 does not pull in 8787D and the like. */
     if(state.meterExact){
       if(normMeter(r.meter) !== normMeter(state.meter)) return false;
-    } else if(normMeter(r.meter).indexOf(normMeter(state.meter)) < 0) return false;
+    } else if(meterSearchNorm(r.meter).indexOf(normMeter(state.meter)) < 0) return false;
   }
   if(state.first){
     if(r._nf === undefined){
@@ -1735,6 +1814,57 @@ function matches(r){
   }
   return true;
 }
+/* Per-book fill counts for the fields that can be blank, computed from
+   the embedded data. Used only for the zero-hit hint: when a search
+   finds nothing, name the selected books where an entered field is
+   unfilled or filled for under half the book, so an empty result is
+   not mistaken for "not in that book". */
+var FIELD_STATS = {};
+BOOK_ORDER.forEach(function(b){
+  FIELD_STATS[b] = { total:0, tune:0, meter:0, author:0, composer:0, scripture:0, lit:0 };
+});
+DATA.forEach(function(r){
+  var st = FIELD_STATS[r.book];
+  st.total++;
+  if(r.tune) st.tune++;
+  if(r.meter) st.meter++;
+  if(r.author) st.author++;
+  if(r.composer) st.composer++;
+  if(r.scripture) st.scripture++;
+  if(r.lit || r.genre) st.lit++;
+});
+function zeroHitHint(selBooks){
+  var fields = [];
+  if(state.tune) fields.push(["tune", "TUNENAME"]);
+  if(state.meter) fields.push(["meter", "韻律"]);
+  if(state.author) fields.push(["author", "作詞・出典"]);
+  if(state.composer) fields.push(["composer", "作曲・編曲・出典"]);
+  if(state.scripture) fields.push(["scripture", "聖句"]);
+  if(state.lit || state.season || state.genre) fields.push(["lit", "典礼日・分類"]);
+  var lines = [];
+  fields.forEach(function(f){
+    var none = [], partial = [];
+    selBooks.forEach(function(b){
+      var st = FIELD_STATS[b], n = st[f[0]];
+      if(n === 0) none.push(b);
+      else if(n * 2 < st.total) partial.push({ book:b, n:n, total:st.total });
+    });
+    if(!none.length && !partial.length) return;
+    partial.sort(function(a, b){ return a.n / a.total - b.n / b.total; });
+    var shown = partial.slice(0, 3).map(function(x){
+      return x.book + " " + x.n.toLocaleString("ja-JP") + "/" + x.total.toLocaleString("ja-JP") + "曲";
+    });
+    if(partial.length > 3) shown.push("ほか" + (partial.length - 3) + "歌集");
+    var segs = [];
+    if(none.length) segs.push("未入力の歌集 (" + none.join("・") + ")");
+    if(partial.length) segs.push("一部入力の歌集 (" + shown.join("・") + ")");
+    lines.push("選択中の歌集には、" + f[1] + "が" + segs.join("と、") +
+               "が含まれます。その歌集の曲はこの条件ではヒットしません。");
+  });
+  if(!lines.length) return "";
+  return '<p class="zero-hint">' + lines.map(esc).join("<br>") + "</p>";
+}
+
 function hasConditions(){
   return !!(state.tune || state.meter || state.first || state.lit || state.num || state.author || state.composer || state.scripture ||
             state.season || state.genre ||
@@ -1817,7 +1947,7 @@ function render(){
   if(hits.length===0){
     resultsEl.innerHTML = selBooks.length === 0
       ? '<div class="empty-state"><p class="big">歌集が選択されていません</p><p>「歌集」を開いて、検索対象にする歌集にチェックを入れてください。</p></div>'
-      : '<div class="empty-state"><p class="big">見つかりませんでした</p><p>条件を減らすか、検索語を変えてお試しください。</p></div>';
+      : '<div class="empty-state"><p class="big">見つかりませんでした</p><p>条件を減らすか、検索語を変えてお試しください。</p>' + zeroHitHint(selBooks) + '</div>';
     return;
   }
 
