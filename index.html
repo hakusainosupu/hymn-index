@@ -1897,12 +1897,24 @@ function listenPlayerPlay(btn, data){
   filter.type = "lowpass"; filter.frequency.value = 2600;
   master.connect(filter); filter.connect(ctx.destination);
   listenPlayer.nodes.push(master, filter);
-  var secPerTick = 60 / data.tempoBpm / data.ticksPerBeat;
+  var tempoEvents = data.tempoEvents || [[0, data.tempoBpm]];
+  function tickToSec(tick){
+    var sec = 0, prevTick = tempoEvents[0][0], prevBpm = tempoEvents[0][1];
+    if(tick <= prevTick) return (tick - prevTick) * 60 / prevBpm / data.ticksPerBeat;
+    for(var i = 1; i < tempoEvents.length; i++){
+      var et = tempoEvents[i][0];
+      if(tick <= et){ sec += (tick - prevTick) * 60 / prevBpm / data.ticksPerBeat; return sec; }
+      sec += (et - prevTick) * 60 / prevBpm / data.ticksPerBeat;
+      prevTick = et; prevBpm = tempoEvents[i][1];
+    }
+    sec += (tick - prevTick) * 60 / prevBpm / data.ticksPerBeat;
+    return sec;
+  }
   var t0 = ctx.currentTime + 0.08;
   var harmonics = [[1,1],[2,0.45],[3,0.18],[4,0.08]];
   data.notes.forEach(function(n){
-    var start = t0 + n[0] * secPerTick;
-    var dur = Math.max(n[1] * secPerTick, 0.12);
+    var start = t0 + tickToSec(n[0]);
+    var dur = Math.max(tickToSec(n[0] + n[1]) - tickToSec(n[0]), 0.12);
     var freq = 440 * Math.pow(2, (n[2] - 69) / 12);
     var g = ctx.createGain();
     var peak = 0.5 * (n[3] / 127);
@@ -1921,7 +1933,7 @@ function listenPlayerPlay(btn, data){
     });
   });
   var endTick = data.notes.reduce(function(mx,n){ return Math.max(mx, n[0] + n[1]); }, 0);
-  var totalMs = (endTick * secPerTick + 0.6) * 1000;
+  var totalMs = (tickToSec(endTick) + 0.6) * 1000;
   listenPlayer.btn = btn;
   btn.textContent = "■ 止める";
   btn.setAttribute("aria-pressed", "true");
