@@ -146,7 +146,8 @@
   .book-field,.drill-field{grid-column:1/-1}
   .audio-field{grid-column:1/-1}
   .audio-label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
-  .audio-label input{width:18px;height:18px;accent-color:var(--accent)}
+  .audio-label input{width:18px;height:18px;accent-color:var(--accent);flex:none}
+  .audio-note{color:var(--ink-soft);font-size:12.5px}
   .book-toggle,.drill-toggle{
     appearance:none;width:100%;display:flex;align-items:center;gap:10px;
     font:inherit;font-size:15px;color:var(--ink);text-align:left;cursor:pointer;
@@ -466,7 +467,7 @@
             </div>
           </div>
           <div class="field audio-field">
-            <label class="audio-label" for="audioOnly"><input type="checkbox" id="audioOnly">音源ありのみ (「▶ 聴く」ボタンがある曲だけ)</label>
+            <label class="audio-label" for="audioOnly"><input type="checkbox" id="audioOnly">音源ありのみ<span class="audio-note">讃美歌 (1954年版) と讃美歌第二編のうち、曲の著作権が切れているものの一部だけに「▶ 聴く」ボタンがあります</span></label>
           </div>
           <div class="field book-field">
             <button type="button" class="book-toggle" id="bookToggle" aria-expanded="false" aria-controls="bookPanel">
