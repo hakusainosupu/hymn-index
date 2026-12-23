@@ -144,6 +144,9 @@
   .reset-btn:hover{border-color:var(--accent);color:var(--accent)}
   .reset-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .book-field,.drill-field{grid-column:1/-1}
+  .audio-field{grid-column:1/-1}
+  .audio-label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
+  .audio-label input{width:18px;height:18px;accent-color:var(--accent)}
   .book-toggle,.drill-toggle{
     appearance:none;width:100%;display:flex;align-items:center;gap:10px;
     font:inherit;font-size:15px;color:var(--ink);text-align:left;cursor:pointer;
@@ -462,6 +465,9 @@
               </div>
             </div>
           </div>
+          <div class="field audio-field">
+            <label class="audio-label" for="audioOnly"><input type="checkbox" id="audioOnly">音源ありのみ (「▶ 聴く」ボタンがある曲だけ)</label>
+          </div>
           <div class="field book-field">
             <button type="button" class="book-toggle" id="bookToggle" aria-expanded="false" aria-controls="bookPanel">
               <span class="book-summary" id="bookSummary" aria-live="polite">歌集: 18歌集すべて</span>
@@ -476,7 +482,7 @@
             </div>
           </div>
         </div>
-        <p class="mode-note">入力した項目はすべて <strong>AND (すべて満たす)</strong> で組み合わされます。歌集はチェックしたものだけが検索対象になります (複数選べます)。「季節・ジャンル」を開くと、教派や歌集で呼び方が分かれる分類を統一語で選べます (例: アドヴェントは降臨節・待降節の両方、聖餐は聖餐式・主の晩餐も含みます)。季節とジャンルはそれぞれ1つまで選べ、両方選ぶとANDになります。もう一度押すか「指定なし」で解除できます。初行・典礼日・分類・作詞・出典・作曲・編曲・出典は、スペースで区切ると複数の語をすべて含む曲に絞り込めます。初行は漢字の表記でも、ひらがなの読みでも引けます。ひらがなで登録された初行も漢字で引けます (例: <code>主よ御許に</code> でも <code>しゅよみもとに</code> でも「主よみもとに」)。カタカナとひらがなの違いも区別しません。新撰讃美歌と旧讃美歌集4冊 (聖公会讃美歌(1891)・讃美歌1903年版第一篇・讃美歌第二篇(1910)・改訂古今聖歌集(1922)) の初行は歴史的仮名遣いのまま収録していますが、現代仮名遣いの読みでも引けます (例: <code>わがたましひよ</code> でも <code>わがたましいよ</code> でも新撰讃美歌208番、<code>けふ</code> でも <code>きょう</code> でも改訂古今聖歌集(1922)5番「けふもつゝがなく」。語中の歴史的仮名遣いの「を」は「お」でも引けます)。TUNENAMEは長音記号・ウムラウト・アクセント記号の有無を区別しません (<code>IMAYO</code> でも <code>IMAYŌ</code> が引けます) が、<strong>カンマの有無を区別します</strong> (<code>ERHALT UNS HERR</code> と <code>ERHALT UNS, HERR</code> は別の曲として扱います)。韻律はスペースと括弧の有無を区別しない部分一致で、<code>8686</code> で <code>8686 (CM)</code> も <code>8686D (DCM)</code> も引けます。略称でも引け、<code>LM</code> は <code>8888</code>、<code>CM</code> は <code>8686</code>、<code>SM</code> は <code>6686</code> の曲 (略称の付いていない表記の曲も含みます) がヒットします。聖句は章節まで指定でき、範囲に含まれる節でもヒットします。字体・アクセントの扱いなど詳しくは<a href="#notes">「収録範囲と注記」</a>をご覧ください。検索条件はURLに反映されるので、「リンクをコピー」で同じ検索結果を共有できます。韻律のある曲の「互換TUNEを探す」ボタンでは、その曲の韻律と完全一致する曲だけを一覧できます (韻律欄を手で編集すると、通常の部分一致に戻ります)。讃美歌 (1954年版) と讃美歌第二編の一部の曲には「▶ 聴く」ボタンがあり、ブラウザで旋律と和声を再生できます (曲の著作権が切れているもののみ。音源データはボタンを押したときに読み込みます)。</p>
+        <p class="mode-note">入力した項目はすべて <strong>AND (すべて満たす)</strong> で組み合わされます。歌集はチェックしたものだけが検索対象になります (複数選べます)。「季節・ジャンル」を開くと、教派や歌集で呼び方が分かれる分類を統一語で選べます (例: アドヴェントは降臨節・待降節の両方、聖餐は聖餐式・主の晩餐も含みます)。季節とジャンルはそれぞれ1つまで選べ、両方選ぶとANDになります。もう一度押すか「指定なし」で解除できます。初行・典礼日・分類・作詞・出典・作曲・編曲・出典は、スペースで区切ると複数の語をすべて含む曲に絞り込めます。初行は漢字の表記でも、ひらがなの読みでも引けます。ひらがなで登録された初行も漢字で引けます (例: <code>主よ御許に</code> でも <code>しゅよみもとに</code> でも「主よみもとに」)。カタカナとひらがなの違いも区別しません。新撰讃美歌と旧讃美歌集4冊 (聖公会讃美歌(1891)・讃美歌1903年版第一篇・讃美歌第二篇(1910)・改訂古今聖歌集(1922)) の初行は歴史的仮名遣いのまま収録していますが、現代仮名遣いの読みでも引けます (例: <code>わがたましひよ</code> でも <code>わがたましいよ</code> でも新撰讃美歌208番、<code>けふ</code> でも <code>きょう</code> でも改訂古今聖歌集(1922)5番「けふもつゝがなく」。語中の歴史的仮名遣いの「を」は「お」でも引けます)。TUNENAMEは長音記号・ウムラウト・アクセント記号の有無を区別しません (<code>IMAYO</code> でも <code>IMAYŌ</code> が引けます) が、<strong>カンマの有無を区別します</strong> (<code>ERHALT UNS HERR</code> と <code>ERHALT UNS, HERR</code> は別の曲として扱います)。韻律はスペースと括弧の有無を区別しない部分一致で、<code>8686</code> で <code>8686 (CM)</code> も <code>8686D (DCM)</code> も引けます。略称でも引け、<code>LM</code> は <code>8888</code>、<code>CM</code> は <code>8686</code>、<code>SM</code> は <code>6686</code> の曲 (略称の付いていない表記の曲も含みます) がヒットします。聖句は章節まで指定でき、範囲に含まれる節でもヒットします。字体・アクセントの扱いなど詳しくは<a href="#notes">「収録範囲と注記」</a>をご覧ください。検索条件はURLに反映されるので、「リンクをコピー」で同じ検索結果を共有できます。韻律のある曲の「互換TUNEを探す」ボタンでは、その曲の韻律と完全一致する曲だけを一覧できます (韻律欄を手で編集すると、通常の部分一致に戻ります)。讃美歌 (1954年版) と讃美歌第二編の一部の曲には「▶ 聴く」ボタンがあり、ブラウザで旋律と和声を再生できます (曲の著作権が切れているもののみ。音源データはボタンを押したときに読み込みます)。「音源ありのみ」にチェックを入れると、聴ける曲だけに絞り込めます。</p>
         <div class="cond-actions"><span class="copy-status" id="copyStatus" aria-live="polite"></span><button type="button" class="copy-btn" id="copyLinkBtn">リンクをコピー</button><button type="button" class="reset-btn" id="resetBtn">条件をすべてクリア</button></div>
       </section>
 
@@ -1070,7 +1076,7 @@ function findDrill(list, label){
   });
 });
 
-var state = { tune:"", meter:"", meterExact:false, first:"", lit:"", num:"", author:"", composer:"", scripture:"", season:"", genre:"", books:{} };
+var state = { tune:"", meter:"", meterExact:false, first:"", lit:"", num:"", author:"", composer:"", scripture:"", season:"", genre:"", audioOnly:false, books:{} };
 BOOK_ORDER.forEach(function(b){ state.books[b] = true; });
 
 var tuneInput = document.getElementById("qTune");
@@ -1092,6 +1098,7 @@ var drillPanel = document.getElementById("drillPanel");
 var drillSummary = document.getElementById("drillSummary");
 var seasonChips = document.getElementById("seasonChips");
 var genreChips = document.getElementById("genreChips");
+var audioOnlyInput = document.getElementById("audioOnly");
 var bookInputs = {};
 var resultsEl = document.getElementById("results");
 var resultsHead = document.getElementById("resultsHead");
@@ -1186,6 +1193,7 @@ function syncURL(){
     if(state.meter && state.meterExact) params.set("meterExact", "1");
     if(state.season) params.set("season", state.season);
     if(state.genre) params.set("genre", state.genre);
+    if(state.audioOnly) params.set("audio", "1");
     var sel = selectedBooks();
     if(sel.length !== BOOK_ORDER.length) params.set("books", sel.join(","));
     var qs = params.toString();
@@ -1208,6 +1216,8 @@ function restoreFromURL(){
   state.meterExact = !!(state.meter && params.get("meterExact") === "1");
   if(params.has("season") && findDrill(SEASONS, params.get("season"))) state.season = params.get("season");
   if(params.has("genre") && findDrill(GENRES, params.get("genre"))) state.genre = params.get("genre");
+  state.audioOnly = params.get("audio") === "1";
+  if(audioOnlyInput) audioOnlyInput.checked = state.audioOnly;
   if(params.has("books")){
     var wanted = {};
     (params.get("books") || "").split(",").forEach(function(name){
@@ -1531,6 +1541,7 @@ function matches(r){
       if(nl.indexOf(normText(lt[j])) < 0) return false;
     }
   }
+  if(state.audioOnly && !hasAudio(r)) return false;
   if(state.season && !drillMatches(r, findDrill(SEASONS, state.season))) return false;
   if(state.genre && !drillMatches(r, findDrill(GENRES, state.genre))) return false;
   if(state.author){
@@ -1606,9 +1617,13 @@ function zeroHitHint(selBooks){
   return '<p class="zero-hint">' + lines.map(esc).join("<br>") + "</p>";
 }
 
+function hasAudio(r){
+  var map = (r.book === "讃美歌") ? AUDIO_FILES : (r.book === "讃美歌第二編" ? AUDIO_FILES_DAINIHEN : null);
+  return !!(map && map[String(r.number)]);
+}
 function hasConditions(){
   return !!(state.tune || state.meter || state.first || state.lit || state.num || state.author || state.composer || state.scripture ||
-            state.season || state.genre ||
+            state.season || state.genre || state.audioOnly ||
             selectedBooks().length !== BOOK_ORDER.length);
 }
 
@@ -1626,6 +1641,7 @@ function render(){
   bookNoneBtn.disabled = selBooks.length === 0;
   var drillSummaryText = "季節: " + (state.season || "指定なし") + " · ジャンル: " + (state.genre || "指定なし");
   drillSummary.textContent = drillSummaryText;
+  if(audioOnlyInput.checked !== state.audioOnly) audioOnlyInput.checked = state.audioOnly;
   drillToggle.title = drillSummaryText;
   ["season", "genre"].forEach(function(key){
     drillChipBtns[key].forEach(function(item){
@@ -1676,6 +1692,7 @@ function render(){
   if(state.author) parts.push("作詞・出典「" + state.author + "」");
   if(state.composer) parts.push("作曲・編曲・出典「" + state.composer + "」");
   if(state.scripture) parts.push("聖句「" + state.scripture + "」");
+  if(state.audioOnly) parts.push("音源ありのみ");
   hitDetail.textContent = parts.join(" · ");
 
   if(hits.length > LIMIT){
@@ -1838,9 +1855,13 @@ drillToggle.addEventListener("click", function(){
 drillPanel.addEventListener("keydown", function(e){
   if(e.key === "Escape"){ setDrillPanelOpen(false); drillToggle.focus(); }
 });
+audioOnlyInput.addEventListener("change", function(){
+  state.audioOnly = audioOnlyInput.checked;
+  render();
+});
 document.getElementById("resetBtn").addEventListener("click", function(){
   tuneInput.value = ""; meterInput.value = ""; firstInput.value = ""; litInput.value = ""; numInput.value = ""; authorInput.value = ""; composerInput.value = ""; scriptureInput.value = "";
-  state.tune = ""; state.meter = ""; state.meterExact = false; state.first = ""; state.lit = ""; state.num = ""; state.author = ""; state.composer = ""; state.scripture = ""; state.season = ""; state.genre = "";
+  state.tune = ""; state.meter = ""; state.meterExact = false; state.first = ""; state.lit = ""; state.num = ""; state.author = ""; state.composer = ""; state.scripture = ""; state.season = ""; state.genre = ""; state.audioOnly = false; audioOnlyInput.checked = false;
   BOOK_ORDER.forEach(function(b){ state.books[b] = true; bookInputs[b].checked = true; });
   render();
   tuneInput.focus();
@@ -1856,7 +1877,7 @@ function searchOnly(field, value, meterExact){
     else { p[1].value = ""; state[p[0]] = ""; }
   });
   state.meterExact = !!(meterExact && field === "meter" && value);
-  state.season = ""; state.genre = "";
+  state.season = ""; state.genre = ""; state.audioOnly = false; audioOnlyInput.checked = false;
   render();
   var panel = document.querySelector(".search-panel");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
