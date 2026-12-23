@@ -1923,11 +1923,12 @@ resultsEl.addEventListener("click", function(e){
   if(!btn) return;
   if(listenPlayer.btn === btn){ listenPlayerStop(); return; }
   listenPlayerStop();
-  if(listenPlayerCache){ listenPlayerPlay(btn, listenPlayerCache); return; }
+  var num = btn.getAttribute("data-listen");
+  if(listenCache[num]){ listenPlayerPlay(btn, listenCache[num]); return; }
   btn.textContent = "読み込み中…";
-  fetch("data/audio/sanbika1954-036.json")
+  fetch("data/audio/sanbika1954-" + num + ".json")
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function(data){ listenPlayerCache = data; listenPlayerPlay(btn, data); })
+    .then(function(data){ listenCache[num] = data; listenPlayerPlay(btn, data); })
     .catch(function(){ btn.textContent = "再生できません"; });
 });
 /* LISTEN END */
