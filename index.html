@@ -2069,13 +2069,20 @@ copyLinkBtn.addEventListener("click", function(){
    " / " and counted once per hymn they appear in; TUNENAMEs are
    ranked by how many distinct books contain them, ties broken by
    hymn count. Tapping an item searches by that term alone. */
+function canonName(seg){
+  seg = seg.trim();
+  var m = seg.match(/\(([^()]*[\u3040-\u30ff\u3400-\u9fff][^()]*)\)/);
+  if(m && /^[A-Za-z]/.test(seg)) return m[1].replace(/,.*$/, "").trim();
+  seg = seg.replace(/\s*\([^()]*\)\s*$/, "").replace(/\s*\([^()]*\)\s*$/, "").trim();
+  return seg;
+}
 function segmentRanking(field){
   var counts = Object.create(null);
   DATA.forEach(function(r){
     if(!r[field]) return;
     var seen = Object.create(null);
     String(r[field]).split(" / ").forEach(function(seg){
-      seg = seg.trim();
+      seg = canonName(seg);
       if(!seg || seen[seg]) return;
       seen[seg] = true;
       counts[seg] = (counts[seg] || 0) + 1;
