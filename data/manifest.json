@@ -1,110 +1,111 @@
 {
-  "books": [
-    {
-      "name": "聖歌 (総合版)",
-      "file": "data/books/seika-sogoban.csv",
-      "count": 819
-    },
-    {
-      "name": "新生讃美歌",
-      "file": "data/books/shinsei-sanbika.csv",
-      "count": 682
-    },
-    {
-      "name": "讃美歌21",
-      "file": "data/books/sanbika21.csv",
-      "count": 594
-    },
-    {
-      "name": "聖公会聖歌集",
-      "file": "data/books/seikokai-seikashu.csv",
-      "count": 580
-    },
-    {
-      "name": "讃美歌",
-      "file": "data/books/sanbika1954.csv",
-      "count": 572
-    },
-    {
-      "name": "古今聖歌集",
-      "file": "data/books/kokin-seikashu.csv",
-      "count": 565
-    },
-    {
-      "name": "新聖歌",
-      "file": "data/books/shin-seika.csv",
-      "count": 522
-    },
-    {
-      "name": "典礼聖歌",
-      "file": "data/books/tenrei-seika.csv",
-      "count": 335
-    },
-    {
-      "name": "カトリック聖歌集",
-      "file": "data/books/catholic-seikashu.csv",
-      "count": 324
-    },
-    {
-      "name": "讃美歌第二編",
-      "file": "data/books/sanbika-dainihen1967.csv",
-      "count": 259
-    },
-    {
-      "name": "新撰讃美歌",
-      "file": "data/books/shinsen-sanbika.csv",
-      "count": 289
-    },
-    {
-      "name": "聖公会讃美歌(1891)",
-      "file": "data/books/seikokai-sanbika1891.csv",
-      "count": 212
-    },
-    {
-      "name": "讃美歌1903年版第一篇",
-      "file": "data/books/sanbika1903-daiippen.csv",
-      "count": 485
-    },
-    {
-      "name": "讃美歌第二篇(1910)",
-      "file": "data/books/sanbika1910-dainipen.csv",
-      "count": 260
-    },
-    {
-      "name": "改訂古今聖歌集(1922)",
-      "file": "data/books/kaitei-kokin1922.csv",
-      "count": 530
-    },
-    {
-      "name": "こどもさんびか改訂版",
-      "file": "data/books/kodomo-sanbika-kaiteiban.csv",
-      "count": 143
-    },
-    {
-      "name": "The Hymnal 1982",
-      "file": "data/books/hymnal1982.csv",
-      "count": 1016
-    },
-    {
-      "name": "Liber Usualis",
-      "file": "data/books/liber-usualis.csv",
-      "count": 2773
-    }
-  ],
-  "columns": [
-    "歌集",
-    "番号",
-    "初行",
-    "初行の読み",
-    "TUNENAME",
-    "分類",
-    "ジャンル",
-    "備考",
-    "作詞・出典",
-    "作曲・編曲・出典",
-    "聖句",
-    "韻律",
-    "現代仮名遣いの読み"
-  ],
-  "total": 10960
+ "books": [
+  {
+   "name": "聖歌 (総合版)",
+   "file": "data/books/seika-sogoban.csv",
+   "count": 819
+  },
+  {
+   "name": "新生讃美歌",
+   "file": "data/books/shinsei-sanbika.csv",
+   "count": 682
+  },
+  {
+   "name": "讃美歌21",
+   "file": "data/books/sanbika21.csv",
+   "count": 594
+  },
+  {
+   "name": "聖公会聖歌集",
+   "file": "data/books/seikokai-seikashu.csv",
+   "count": 580
+  },
+  {
+   "name": "讃美歌",
+   "file": "data/books/sanbika1954.csv",
+   "count": 572
+  },
+  {
+   "name": "古今聖歌集",
+   "file": "data/books/kokin-seikashu.csv",
+   "count": 565
+  },
+  {
+   "name": "新聖歌",
+   "file": "data/books/shin-seika.csv",
+   "count": 522
+  },
+  {
+   "name": "典礼聖歌",
+   "file": "data/books/tenrei-seika.csv",
+   "count": 335
+  },
+  {
+   "name": "カトリック聖歌集",
+   "file": "data/books/catholic-seikashu.csv",
+   "count": 324
+  },
+  {
+   "name": "讃美歌第二編",
+   "file": "data/books/sanbika-dainihen1967.csv",
+   "count": 259
+  },
+  {
+   "name": "新撰讃美歌",
+   "file": "data/books/shinsen-sanbika.csv",
+   "count": 289
+  },
+  {
+   "name": "聖公会讃美歌(1891)",
+   "file": "data/books/seikokai-sanbika1891.csv",
+   "count": 212
+  },
+  {
+   "name": "讃美歌1903年版第一篇",
+   "file": "data/books/sanbika1903-daiippen.csv",
+   "count": 485
+  },
+  {
+   "name": "讃美歌第二篇(1910)",
+   "file": "data/books/sanbika1910-dainipen.csv",
+   "count": 260
+  },
+  {
+   "name": "改訂古今聖歌集(1922)",
+   "file": "data/books/kaitei-kokin1922.csv",
+   "count": 530
+  },
+  {
+   "name": "こどもさんびか改訂版",
+   "file": "data/books/kodomo-sanbika-kaiteiban.csv",
+   "count": 143
+  },
+  {
+   "name": "The Hymnal 1982",
+   "file": "data/books/hymnal1982.csv",
+   "count": 1016
+  },
+  {
+   "name": "Liber Usualis",
+   "file": "data/books/liber-usualis.csv",
+   "count": 2773
+  }
+ ],
+ "columns": [
+  "歌集",
+  "番号",
+  "初行",
+  "初行の読み",
+  "TUNENAME",
+  "分類",
+  "ジャンル",
+  "備考",
+  "作詞・出典",
+  "作曲・編曲・出典",
+  "聖句",
+  "韻律",
+  "現代仮名遣いの読み",
+  "著作権"
+ ],
+ "total": 10960
 }
