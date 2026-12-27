@@ -152,6 +152,10 @@
   .audio-label input{width:18px;height:18px;accent-color:var(--accent);flex:none}
   .audio-note{color:var(--ink-soft);font-size:12.5px}
   .audio-sep{color:var(--ink-soft);font-size:12.5px}
+  .audio-max-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+  .audio-max-row label{margin-bottom:0}
+  .audio-max-row select{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:8px;padding:6px 8px;min-height:36px}
+  .audio-max-row select:focus{outline:2px solid var(--accent);border-color:var(--accent)}
   .book-toggle,.drill-toggle{
     appearance:none;width:100%;display:flex;align-items:center;gap:10px;
     font:inherit;font-size:15px;color:var(--ink);text-align:left;cursor:pointer;
@@ -450,7 +454,84 @@
           <div class="field">
             <label for="qScripture">聖句</label>
             <div class="query-box">
-              <input type="search" id="qScripture" autocomplete="off" placeholder="例: ヨハネ 15:15 / 詩編 23 / 知恵の書">
+              <input type="search" id="qScripture" autocomplete="off" list="scriptureBooks" placeholder="例: ヨハネ 15:15 / 詩編 23 / 知恵の書">
+            <datalist id="scriptureBooks">
+              <option value="創世記"></option>
+              <option value="出エジプト記"></option>
+              <option value="レビ記"></option>
+              <option value="民数記"></option>
+              <option value="申命記"></option>
+              <option value="ヨシュア記"></option>
+              <option value="士師記"></option>
+              <option value="ルツ記"></option>
+              <option value="サムエル記上"></option>
+              <option value="サムエル記下"></option>
+              <option value="列王記上"></option>
+              <option value="列王記下"></option>
+              <option value="歴代誌上"></option>
+              <option value="歴代誌下"></option>
+              <option value="エズラ記"></option>
+              <option value="ネヘミヤ記"></option>
+              <option value="エステル記"></option>
+              <option value="ヨブ記"></option>
+              <option value="詩編"></option>
+              <option value="箴言"></option>
+              <option value="コヘレトの言葉"></option>
+              <option value="雅歌"></option>
+              <option value="イザヤ書"></option>
+              <option value="エレミヤ書"></option>
+              <option value="エレミヤ記"></option>
+              <option value="哀歌"></option>
+              <option value="エレミヤ哀歌"></option>
+              <option value="エゼキエル書"></option>
+              <option value="ダニエル書"></option>
+              <option value="ホセア書"></option>
+              <option value="ヨエル書"></option>
+              <option value="アモス書"></option>
+              <option value="オバデヤ書"></option>
+              <option value="ヨナ書"></option>
+              <option value="ミカ書"></option>
+              <option value="ナホム書"></option>
+              <option value="ハバクク書"></option>
+              <option value="ゼファニヤ書"></option>
+              <option value="ハガイ書"></option>
+              <option value="ゼカリヤ書"></option>
+              <option value="マラキ書"></option>
+              <option value="トビト記"></option>
+              <option value="ユディト記"></option>
+              <option value="マカバイ記一"></option>
+              <option value="知恵の書"></option>
+              <option value="シラ書"></option>
+              <option value="バルク書"></option>
+              <option value="アザルヤの祈りと三人の若者の賛歌"></option>
+              <option value="マタイによる福音書"></option>
+              <option value="マルコによる福音書"></option>
+              <option value="ルカによる福音書"></option>
+              <option value="ヨハネによる福音書"></option>
+              <option value="使徒言行録"></option>
+              <option value="ローマの信徒への手紙"></option>
+              <option value="コリントの信徒への手紙一"></option>
+              <option value="コリントの信徒への手紙二"></option>
+              <option value="ガラテヤの信徒への手紙"></option>
+              <option value="エフェソの信徒への手紙"></option>
+              <option value="フィリピの信徒への手紙"></option>
+              <option value="コロサイの信徒への手紙"></option>
+              <option value="テサロニケの信徒への手紙一"></option>
+              <option value="テサロニケの信徒への手紙二"></option>
+              <option value="テモテへの手紙一"></option>
+              <option value="テモテへの手紙二"></option>
+              <option value="テトスへの手紙"></option>
+              <option value="フィレモンへの手紙"></option>
+              <option value="ヘブライ人への手紙"></option>
+              <option value="ヤコブの手紙"></option>
+              <option value="ペトロの手紙一"></option>
+              <option value="ペトロの手紙二"></option>
+              <option value="ヨハネの手紙一"></option>
+              <option value="ヨハネの手紙二"></option>
+              <option value="ヨハネの手紙三"></option>
+              <option value="ユダの手紙"></option>
+              <option value="ヨハネの黙示録"></option>
+            </datalist>
               <button type="button" class="clear-btn" data-clear="qScripture" aria-label="聖句の入力を消す">✕</button>
             </div>
           </div>
@@ -471,7 +552,8 @@
             </div>
           </div>
           <div class="field audio-field">
-            <label class="audio-label" for="audioOnly"><input type="checkbox" id="audioOnly">音源ありのみ<span class="audio-sep">｜</span><span class="audio-note">「▶ 聴く」は曲・編曲とも著作権が切れているものの一部です。暫定処置として、讃美歌 (1954年版)・讃美歌第二編・讃美歌21の音源とTUNENAMEが一致する他歌集の曲と、編曲のみ著作権が存続する曲には「▶ 旋律のみ」を付け、和声を流さず旋律だけ再生します。音源ボタン横の調・旋律音域は音源側のもので、他歌集の曲ではその歌集の譜面と移調が異なる場合があります</span></label>
+            <label class="audio-label" for="audioOnly"><input type="checkbox" id="audioOnly">音源ありのみ<span class="audio-sep">｜</span><span class="audio-note">「▶ 聴く」は曲・編曲とも著作権が切れているものの一部です。暫定処置として、讃美歌 (1954年版)・讃美歌第二編・讃美歌21の音源とTUNENAMEが一致する他歌集の曲と、編曲のみ著作権が存続する曲には「▶ 旋律のみ」を付け、和声を流さず旋律だけ再生します。音源ボタン横の調・旋律音域は音源側のもので、他歌集の曲ではその歌集の譜面と移調が異なる場合があります。「最高音が○以下」も音源の旋律の最高音で判定します (「▶ 旋律のみ」対象や他歌集の同TUNE曲も同じ音源で判定するため、その歌集の譜面とは移調が異なる場合があります)</span></label>
+            <div class="audio-max-row"><label for="audioMax">最高音が</label><select id="audioMax"><option value="">指定なし</option><option value="72">C5以下</option><option value="74">D5以下</option><option value="75">E♭5以下</option><option value="76">E5以下</option><option value="77">F5以下</option></select><span class="audio-note">音源のある曲だけが対象です</span></div>
           </div>
           <div class="field book-field">
             <button type="button" class="book-toggle" id="bookToggle" aria-expanded="false" aria-controls="bookPanel">
@@ -1086,7 +1168,7 @@ function findDrill(list, label){
   });
 });
 
-var state = { tune:"", meter:"", meterExact:false, first:"", lit:"", num:"", author:"", composer:"", scripture:"", season:"", genre:"", audioOnly:false, books:{} };
+var state = { tune:"", meter:"", meterExact:false, first:"", lit:"", num:"", author:"", composer:"", scripture:"", season:"", genre:"", audioOnly:false, audioMax:0, books:{} };
 BOOK_ORDER.forEach(function(b){ state.books[b] = true; });
 
 var tuneInput = document.getElementById("qTune");
@@ -1109,6 +1191,7 @@ var drillSummary = document.getElementById("drillSummary");
 var seasonChips = document.getElementById("seasonChips");
 var genreChips = document.getElementById("genreChips");
 var audioOnlyInput = document.getElementById("audioOnly");
+var audioMaxInput = document.getElementById("audioMax");
 var bookInputs = {};
 var resultsEl = document.getElementById("results");
 var resultsHead = document.getElementById("resultsHead");
@@ -1204,6 +1287,7 @@ function syncURL(){
     if(state.season) params.set("season", state.season);
     if(state.genre) params.set("genre", state.genre);
     if(state.audioOnly) params.set("audio", "1");
+    if(state.audioMax) params.set("maxNote", String(state.audioMax));
     var sel = selectedBooks();
     if(sel.length !== BOOK_ORDER.length) params.set("books", sel.join(","));
     var qs = params.toString();
@@ -1228,6 +1312,9 @@ function restoreFromURL(){
   if(params.has("genre") && findDrill(GENRES, params.get("genre"))) state.genre = params.get("genre");
   state.audioOnly = params.get("audio") === "1";
   if(audioOnlyInput) audioOnlyInput.checked = state.audioOnly;
+  var maxNoteParam = parseInt(params.get("maxNote"), 10);
+  state.audioMax = [72,74,75,76,77].indexOf(maxNoteParam) >= 0 ? maxNoteParam : 0;
+  if(audioMaxInput) audioMaxInput.value = state.audioMax ? String(state.audioMax) : "";
   if(params.has("books")){
     var wanted = {};
     (params.get("books") || "").split(",").forEach(function(name){
@@ -1554,6 +1641,7 @@ function matches(r){
     }
   }
   if(state.audioOnly && !hasAudio(r)) return false;
+  if(state.audioMax && !(audioHighestMidi(r) && audioHighestMidi(r) <= state.audioMax)) return false;
   if(state.season && !drillMatches(r, findDrill(SEASONS, state.season))) return false;
   if(state.genre && !drillMatches(r, findDrill(GENRES, state.genre))) return false;
   if(state.author){
@@ -1633,9 +1721,33 @@ function hasAudio(r){
   var map = (r.book === "讃美歌") ? AUDIO_FILES : (r.book === "讃美歌第二編" ? AUDIO_FILES_DAINIHEN : (r.book === "讃美歌21" ? AUDIO_FILES_21 : null));
   return !!((map && map[String(r.number)]) || AUDIO_ALIASES[r.book + "|" + r.number] || AUDIO_MELODY[r.book + "|" + r.number]);
 }
+/* Highest melody note (MIDI) of the audio for a row, parsed from the
+   AUDIO_KEYRANGE range string; null when the row has no audio or no
+   key/range entry (e.g. the Amen set). Melody-only and alias rows use
+   the same audio entry as their listen button, so they are judged by
+   that audio's highest note. */
+var AUDIO_HIGHEST_CACHE = {};
+function audioHighestMidi(r){
+  var map = (r.book === "讃美歌") ? AUDIO_FILES : (r.book === "讃美歌第二編" ? AUDIO_FILES_DAINIHEN : (r.book === "讃美歌21" ? AUDIO_FILES_21 : null));
+  var entry = null;
+  if(map && map[String(r.number)] && !Array.isArray(map[String(r.number)])) entry = map[String(r.number)];
+  if(!entry) entry = AUDIO_ALIASES[r.book + "|" + r.number] || AUDIO_MELODY[r.book + "|" + r.number] || null;
+  if(!entry || !AUDIO_KEYRANGE[entry]) return null;
+  if(AUDIO_HIGHEST_CACHE[entry] !== undefined) return AUDIO_HIGHEST_CACHE[entry];
+  var m = AUDIO_KEYRANGE[entry].match(/〜([A-G])(♯|♭)?(\d)\s*$/);
+  var midi = null;
+  if(m){
+    var base = {C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]];
+    var acc = m[2] === "♯" ? 1 : (m[2] === "♭" ? -1 : 0);
+    midi = (parseInt(m[3], 10) + 1) * 12 + base + acc;
+  }
+  AUDIO_HIGHEST_CACHE[entry] = midi;
+  return midi;
+}
+var AUDIO_MAX_LABELS = {72:"C5",74:"D5",75:"E♭5",76:"E5",77:"F5"};
 function hasConditions(){
   return !!(state.tune || state.meter || state.first || state.lit || state.num || state.author || state.composer || state.scripture ||
-            state.season || state.genre || state.audioOnly ||
+            state.season || state.genre || state.audioOnly || state.audioMax ||
             selectedBooks().length !== BOOK_ORDER.length);
 }
 
@@ -1654,6 +1766,7 @@ function render(){
   var drillSummaryText = "季節: " + (state.season || "指定なし") + " · ジャンル: " + (state.genre || "指定なし");
   drillSummary.textContent = drillSummaryText;
   if(audioOnlyInput.checked !== state.audioOnly) audioOnlyInput.checked = state.audioOnly;
+  if(audioMaxInput && audioMaxInput.value !== (state.audioMax ? String(state.audioMax) : "")) audioMaxInput.value = state.audioMax ? String(state.audioMax) : "";
   drillToggle.title = drillSummaryText;
   ["season", "genre"].forEach(function(key){
     drillChipBtns[key].forEach(function(item){
@@ -1705,6 +1818,7 @@ function render(){
   if(state.composer) parts.push("作曲・編曲・出典「" + state.composer + "」");
   if(state.scripture) parts.push("聖句「" + state.scripture + "」");
   if(state.audioOnly) parts.push("音源ありのみ");
+  if(state.audioMax) parts.push("最高音が" + (AUDIO_MAX_LABELS[state.audioMax] || state.audioMax) + "以下 (音源)");
   hitDetail.textContent = parts.join(" · ");
 
   if(hits.length > LIMIT){
@@ -1887,9 +2001,13 @@ audioOnlyInput.addEventListener("change", function(){
   state.audioOnly = audioOnlyInput.checked;
   render();
 });
+if(audioMaxInput) audioMaxInput.addEventListener("change", function(){
+  state.audioMax = parseInt(audioMaxInput.value, 10) || 0;
+  render();
+});
 document.getElementById("resetBtn").addEventListener("click", function(){
   tuneInput.value = ""; meterInput.value = ""; firstInput.value = ""; litInput.value = ""; numInput.value = ""; authorInput.value = ""; composerInput.value = ""; scriptureInput.value = "";
-  state.tune = ""; state.meter = ""; state.meterExact = false; state.first = ""; state.lit = ""; state.num = ""; state.author = ""; state.composer = ""; state.scripture = ""; state.season = ""; state.genre = ""; state.audioOnly = false; audioOnlyInput.checked = false;
+  state.tune = ""; state.meter = ""; state.meterExact = false; state.first = ""; state.lit = ""; state.num = ""; state.author = ""; state.composer = ""; state.scripture = ""; state.season = ""; state.genre = ""; state.audioOnly = false; audioOnlyInput.checked = false; state.audioMax = 0; if(audioMaxInput) audioMaxInput.value = "";
   BOOK_ORDER.forEach(function(b){ state.books[b] = true; bookInputs[b].checked = true; });
   render();
   tuneInput.focus();
@@ -1905,7 +2023,7 @@ function searchOnly(field, value, meterExact){
     else { p[1].value = ""; state[p[0]] = ""; }
   });
   state.meterExact = !!(meterExact && field === "meter" && value);
-  state.season = ""; state.genre = ""; state.audioOnly = false; audioOnlyInput.checked = false;
+  state.season = ""; state.genre = ""; state.audioOnly = false; audioOnlyInput.checked = false; state.audioMax = 0; if(audioMaxInput) audioMaxInput.value = "";
   render();
   var panel = document.querySelector(".search-panel");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
