@@ -89,7 +89,7 @@
   .layout{display:grid;grid-template-columns:1fr;gap:22px;margin-top:20px}
   @media (min-width:900px){
     .layout{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
-    aside{position:sticky;top:16px}
+    aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}
   }
 
   /* ---------- search panel ---------- */
@@ -130,14 +130,30 @@
   .listen-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .listen-note{font-size:12px;color:var(--ink-faint)}
   /* LISTEN END */
-  .compat-btn,.copy-btn{
+  .compat-btn,.copy-btn,.copy-card-btn,.pin-btn,.pin-copy-btn,.pin-remove-btn{
     appearance:none;border:1px solid var(--line-strong);background:var(--accent-soft);
     color:var(--accent);border-radius:999px;
     font:inherit;font-size:13px;font-weight:700;
     padding:6px 14px;min-height:36px;cursor:pointer;
   }
-  .compat-btn:hover,.copy-btn:hover{border-color:var(--accent)}
-  .compat-btn:focus-visible,.copy-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .compat-btn:hover,.copy-btn:hover,.copy-card-btn:hover,.pin-btn:hover,.pin-copy-btn:hover,.pin-remove-btn:hover{border-color:var(--accent)}
+  .compat-btn:focus-visible,.copy-btn:focus-visible,.copy-card-btn:focus-visible,.pin-btn:focus-visible,.pin-copy-btn:focus-visible,.pin-remove-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .copy-card-btn,.pin-btn{margin-left:8px}
+  .pin-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .result-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .result-actions .listen-btn,.result-actions .key-range{margin-right:0}
+  .result-actions .report-link-card,.result-actions .copy-card-btn,.result-actions .pin-btn{margin-left:0}
+  .pin-panel .pin-head{display:flex;align-items:baseline;gap:6px}
+  .pin-count{font-size:13px;color:var(--ink-soft);font-weight:700}
+  .pin-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+  .pin-status{font-size:13px;font-weight:700;color:var(--accent)}
+  .pin-list{list-style:none;margin-top:10px}
+  .pin-item{padding:9px 0;border-top:1px solid var(--line)}
+  .pin-title{font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .pin-first{font-weight:700;overflow-wrap:anywhere}
+  .pin-tune{font-size:12.5px;color:var(--ink-soft);overflow-wrap:anywhere}
+  .pin-actions{display:flex;gap:8px;margin-top:6px}
+  .pin-copy-btn,.pin-remove-btn{font-size:12.5px;padding:4px 11px;min-height:32px}
   .reset-btn{
     appearance:none;border:1px solid var(--line-strong);background:var(--surface);
     color:var(--ink-soft);border-radius:999px;
@@ -569,7 +585,7 @@
             </div>
           </div>
         </div>
-        <p class="mode-note">入力した項目はすべて <strong>AND (すべて満たす)</strong> で組み合わされます。歌集は複数選べます。「季節・ジャンル」は教派や歌集で呼び方が分かれる分類を統一語で選べます (それぞれ1つまで、両方選ぶとAND、もう一度押すか「指定なし」で解除)。初行・典礼日/分類・作詞・出典・作曲・編曲・出典はスペース区切りで複数語ANDにできます。各項目内では <code>"…"</code> (フレーズ)・<code>-語</code> (除外)・<code>OR</code>・<code>()</code>・<code>*</code> (ワイルドカード)・<code>~語</code> (あいまい検索) も使え、番号は <code>100-200</code> のような範囲指定もできます。初行は漢字でもひらがなの読みでも引け、歴史的仮名遣いの歌集も現代仮名遣いの読みで引けます。TUNENAMEは長音記号・ウムラウト・アクセント記号の有無を区別しませんが、<strong>カンマの有無は区別します</strong>。韻律は部分一致で、略称 (<code>LM</code>・<code>CM</code>・<code>SM</code>) でも引けます。聖句は章節や範囲でも指定できます。詳しくは<a href="#notes">「収録範囲と注記」</a>をご覧ください。検索条件はURLに反映されるので、「リンクをコピー」で同じ検索結果を共有できます。韻律のある曲は「互換TUNEを探す」ボタンで、その韻律と完全一致する曲だけを一覧できます。一部の曲には「▶ 聴く」ボタンがあり、ブラウザで旋律と和声を再生できます (曲・編曲とも著作権が切れているもののみ)。暫定処置として、他歌集とTUNENAMEが一致する曲や編曲のみ著作権が存続する曲には「▶ 旋律のみ」ボタンがあり、旋律だけを再生します。「音源ありのみ」にチェックを入れると、聴ける曲だけに絞り込めます。</p>
+        <p class="mode-note">入力した項目はすべて <strong>AND (すべて満たす)</strong> で組み合わされます。歌集は複数選べます。「季節・ジャンル」は教派や歌集で呼び方が分かれる分類を統一語で選べます (それぞれ1つまで、両方選ぶとAND、もう一度押すか「指定なし」で解除)。初行・典礼日/分類・作詞・出典・作曲・編曲・出典はスペース区切りで複数語ANDにできます。各項目内では <code>"…"</code> (フレーズ)・<code>-語</code> (除外)・<code>OR</code>・<code>()</code>・<code>*</code> (ワイルドカード)・<code>~語</code> (あいまい検索) も使え、番号は <code>100-200</code> のような範囲指定もできます。初行は漢字でもひらがなの読みでも引け、歴史的仮名遣いの歌集も現代仮名遣いの読みで引けます。TUNENAMEは長音記号・ウムラウト・アクセント記号の有無を区別しませんが、<strong>カンマの有無は区別します</strong>。韻律は部分一致で、略称 (<code>LM</code>・<code>CM</code>・<code>SM</code>) でも引けます。聖句は章節や範囲でも指定できます。詳しくは<a href="#notes">「収録範囲と注記」</a>をご覧ください。検索条件はURLに反映されるので、「リンクをコピー」で同じ検索結果を共有できます。韻律のある曲は「互換TUNEを探す」ボタンで、その韻律と完全一致する曲だけを一覧できます。各カードの「コピー」でその曲の情報をテキストとしてコピーでき、「ピン留め」した曲は検索条件を変えても画面脇 (狭い画面では下部) のトレイに残ります。一部の曲には「▶ 聴く」ボタンがあり、ブラウザで旋律と和声を再生できます (曲・編曲とも著作権が切れているもののみ)。暫定処置として、他歌集とTUNENAMEが一致する曲や編曲のみ著作権が存続する曲には「▶ 旋律のみ」ボタンがあり、旋律だけを再生します。「音源ありのみ」にチェックを入れると、聴ける曲だけに絞り込めます。</p>
         <div class="cond-actions"><span class="copy-status" id="copyStatus" aria-live="polite"></span><button type="button" class="copy-btn" id="copyLinkBtn">リンクをコピー</button><button type="button" class="reset-btn" id="resetBtn">条件をすべてクリア</button></div>
       </section>
 
@@ -587,6 +603,15 @@
         <table class="book-table" id="bookTable"></table>
         <p class="ok-note">読み取れなかった本: <span class="ok">なし</span> (対象18冊すべてを読み取りました)</p>
       </section>
+      <section class="panel pin-panel" id="pinPanel" aria-label="ピン留めした曲" hidden>
+        <div class="pin-head"><h2>ピン留め</h2><span class="pin-count" id="pinCount"></span></div>
+        <div class="pin-tools">
+          <button type="button" class="copy-btn" id="pinCopyAllBtn">まとめてコピー</button>
+          <button type="button" class="reset-btn" id="pinClearBtn">全部解除</button>
+          <span class="pin-status" id="pinStatus" aria-live="polite"></span>
+        </div>
+        <ul class="pin-list" id="pinList"></ul>
+      </section>
     </aside>
   </div>
 
@@ -598,6 +623,7 @@
     <ul class="note-list">
       <li><strong>検索:</strong> 入力した項目はすべてAND (すべて満たす) で組み合わされます。歌集はチェックしたものだけが検索対象になります (複数選べます)。初行・典礼日・分類・作詞・出典・作曲・編曲・出典は、スペースで区切ると複数の語をすべて含む曲に絞り込めます。季節とジャンルはそれぞれ1つまで選べ、両方選ぶとANDになります。もう一度押すか「指定なし」で解除できます。検索条件はURLに反映されるので、「リンクをコピー」で同じ検索結果を共有できます。</li>
       <li><strong>検索演算子:</strong> 各項目の中では、Google検索式の演算子も使えます (項目どうしは従来どおりANDです)。<code>"主よ みもとに"</code> のように引用符で囲むと、スペースを無視した連続一致 (フレーズ一致) になります。初行では表記・読み・現代仮名遣いの読みのいずれかで連続していればヒットします。<code>-語</code> は除外で、<code>-"…"</code> や <code>-(…)</code> と書くとフレーズやグループごと除外できます (マイナスは直後の語だけにかかるため、スペースを含むTUNENAMEの除外は <code>-"ERHALT UNS, HERR"</code> のように引用符で囲んでください)。<code>OR</code> は大文字のときだけ演算子になり、小文字の <code>or</code> は通常の語として扱います。<code>()</code> でグループ化でき、優先順位は <code>()</code>、<code>-</code>、スペース (AND)、<code>OR</code> の順です。<code>*</code> は0文字以上の任意の文字列に一致するワイルドカードで、語頭・語尾・語中のどこでも使えます (例: TUNENAME <code>ST*LE</code>)。<code>~語</code> はあいまい検索で、対象文字列の一部がその語と編集距離1以内 (置換・挿入・削除が1回まで。入れ替えは2回として数えます) ならヒットします。吸収・正規化後の語が8文字以上の場合は距離2まで許容し、2文字以下の語は通常の部分一致になります。番号欄では <code>100-200</code> (100番から200番)、<code>100-</code> (100番以上)、<code>-200</code> (200番以下) の範囲指定ができます。枝番のある番号は数値部分で判定します (例: <code>96A</code> は96、<code>S15</code>・<code>p.15</code> は15、<code>45第一譜</code> は45として扱います)。左が右より大きい <code>24-1</code> のような形は範囲ではなく枝番としてそのまま検索します。番号欄の <code>-200</code> は「200番以下」であって除外ではないため、番号を除外するときは <code>-(100-200)</code> のように書いてください。演算子を使っても各項目の照合 (韻律の略称展開、聖句の章節・範囲包含、分類の統一語、TUNENAMEのカンマ区別とアクセント吸収など) はそのまま働きます。分類の統一語は、語が統一語そのもの (例: <code>クリスマス</code>) のときに統一語として照合し、<code>*</code> や <code>~</code> を付けた場合は分類の文字列そのものへの照合になります。聖句では語ごとに書名・章節を判定し、<code>*</code> と <code>~</code> は書名の部分にかかります。TUNENAME・韻律・聖句では、演算子で区切られていない連続した語はひとつのフレーズとして扱うため、<code>ERHALT UNS HERR</code> が <code>ERHALT UNS, HERR</code> にヒットすることはありません。引用符や括弧が閉じていないなど、演算子の書き方が正しくない場合は、演算子なしの通常の検索として扱います。</li>
+      <li><strong>コピーとピン留め:</strong> 各結果カードの「コピー」ボタンで、その曲の歌集名・番号・初行・TUNENAME・分類・作詞・出典・作曲・編曲・出典・聖句・韻律・著作権などを整形したテキストとしてコピーできます (空欄の項目は省略されます)。「ピン留め」した曲は画面脇 (狭い画面では結果の下部) のトレイに表示され、検索条件を変えても残ります。トレイからは個別の解除・全部解除と、ピンした曲すべてのまとめてコピーができます。ピン留めはこのブラウザに保存され、再訪時にも残ります (保存できない環境ではページを開いている間だけ保持されます)。</li>
       <li><strong>照合の吸収:</strong> 作詞・出典と作曲・編曲・出典は大文字・小文字とアクセント記号の有無を区別しません (例: <code>Konig</code> で <code>König</code> も引けます)。TUNENAMEも大文字・小文字と長音記号・ウムラウト・アクセント記号の有無を区別しません (例: <code>IMAYO</code> でも <code>IMAYŌ</code>、<code>SCHONSTER</code> で <code>SCHÖNSTER</code>) が、<strong>カンマの有無は区別します</strong> (<code>ERHALT UNS HERR</code> と <code>ERHALT UNS, HERR</code> は別の曲)。初行・典礼日・分類・作詞・出典・作曲・編曲・出典・聖句は、漢字の字体の違い (異体字・新旧字体) も区別しません (例: <code>高田三郎</code> でも <code>髙田三郎</code> でも同じ曲)。</li>
       <li><strong>著作権:</strong> 讃美歌 (1954年版)・讃美歌第二編・讃美歌21・こどもさんびか改訂版は、日本キリスト教団出版局の公式著作権一覧 (2026年11月1日現在) に基づき「詞PD・曲PD」「詞存続・曲PD」のように表示します。詞は原詞と日本語歌詞／訳詞の両方、曲と編曲・和声は分けて判定し、編曲だけに権利が残るものは「曲PD・編曲存続」と表示します。新聖歌は巻末の著作権一覧表 (p.1019-1024) に基づき、記載のないものは詞・曲ともPDと表示します (日本基督教団讃美歌委員会の承認を得て掲載とあるものは権利存続として扱います)。新撰讃美歌 (1890年版)・聖公会讃美歌 (1891年版)・改訂古今聖歌集 (1922年版) は全曲PDとして表示します。讃美歌1903年版第一篇・讃美歌第二篇 (1910年版) は歌詞版のみ国立国会図書館デジタルコレクションでPD公開されており、詞と曲はPD、編曲は、著作権の確認できた歌集に同じTUNENAMEで編曲の権利が残らないものがある曲を除き未確認として表示します。典礼聖歌は作曲者の分かる曲を詞・曲とも存続として表示します。他の歌集は未入力です。</li>
       <li><strong>誤植の扱い:</strong> 本の索引などの誤植と思われる綴りは、正しい綴りに直して収録し、本にあった綴りも「(本: …)」と併記して残しています。どちらの綴りでも検索できます。</li>
@@ -655,6 +681,7 @@
           <li><strong>2026年12月22日:</strong> 情報提供フォームの指摘により、改訂古今聖歌集(1922) 12・13番のTUNENAMEをST.表記に統一し、同27番の韻律を7575Dに修正、作曲者Tyngの綴りをTheodosiusに修正しました (S. KEVINは別曲の可能性があるため保留)。</li>
           <li><strong>2026年12月23日:</strong> 情報提供フォームの指摘により、作詞・出典欄にPsalm出典があり聖句欄が空欄だった25曲 (こどもさんびか改訂版32番、聖歌(総合版)23曲、The Hymnal 1982 688番) の聖句欄に対応する詩編の参照を補いました。</li>
           <li><strong>2026年12月29日:</strong> 検索フォーム下の説明を短くし、詳しい説明と具体例をこの「収録範囲と注記」へ移しました。</li>
+          <li><strong>2026年12月29日:</strong> 結果カードへのテキストコピーと、検索条件を変えても残るピン留め (トレイ表示・まとめてコピー) を追加しました。</li>
           <li><strong>2026年12月29日:</strong> 各項目内での検索演算子 (<code>"…"</code> フレーズ一致・<code>-語</code> 除外・<code>OR</code>・<code>()</code>・<code>*</code> ワイルドカード・<code>~語</code> あいまい検索) と、番号の範囲指定 (<code>100-200</code> など) を追加しました。</li>
         </ul>
         歌集ごとの索引・由来は下の差分参照。元の索引ファイル自体は公開していません。</li>
@@ -749,6 +776,7 @@ DATA.sort(function(a,b){
   if(d) return d;
   return String(a.number) < String(b.number) ? -1 : (String(a.number) > String(b.number) ? 1 : 0);
 });
+DATA.forEach(function(r, i){ r._id = i; });
 
 /* ---------- normalization ---------- */
 /* Diacritic folding: macrons (ĀĒĪŌŪ), umlauts (ÄÖÜ), accents
@@ -2407,6 +2435,11 @@ function render(){
       if(audioEntryId && AUDIO_KEYRANGE[audioEntryId]) html += '<span class="key-range">' + esc(AUDIO_KEYRANGE[audioEntryId]) + '</span>';
       var reportUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSd08--9JRIWnd3BBR9ix4_hbK_BzqlsomCdjJn0MwbBqKOmYA/viewform?usp=pp_url&amp;entry.1256574817=' + encodeURIComponent(r.book) + '&amp;entry.67313028=' + encodeURIComponent(r.number) + '&amp;entry.466690340=' + encodeURIComponent('初行: ' + r.first + '\n');
       html += '<a class="ext-link report-link-card" href="' + reportUrl + '" target="_blank" rel="noopener" aria-label="' + esc(r.book) + ' ' + esc(r.number) + '番の誤記・情報提供フォームを開く">誤記・情報提供</a>';
+      html += '<button type="button" class="copy-card-btn" data-copy="' + r._id +
+              '" aria-label="' + esc(r.book) + ' ' + esc(r.number) + '番の情報をテキストでコピー">コピー</button>';
+      var pinned = isPinned(r);
+      html += '<button type="button" class="pin-btn" data-pin="' + r._id + '" aria-pressed="' + (pinned ? "true" : "false") +
+              '" aria-label="' + esc(r.book) + ' ' + esc(r.number) + '番をピン留め">' + (pinned ? "ピン解除" : "ピン留め") + '</button>';
       if(r.meter){
         html += '<button type="button" class="compat-btn" data-meter="' + esc(r.meter) +
                 '" aria-label="韻律 ' + esc(r.meter) + ' と完全一致する互換TUNEを探す">互換TUNEを探す</button>';
@@ -2673,6 +2706,183 @@ copyLinkBtn.addEventListener("click", function(){
     fallback();
   }
 });
+
+
+/* ---------- card copy & pins ----------
+   Each result card can copy its displayed information as plain text
+   and can be pinned into the tray in the aside (below the results on
+   narrow screens). Pins survive search-condition changes and, where
+   localStorage is available, revisits; they are stored as
+   book/number/first-line/TUNENAME so a data update that renumbers
+   rows does not silently point at a different hymn. */
+var PIN_STORAGE_KEY = "hymn-index-pins-v1";
+var pinnedList = [];
+var pinnedIds = {};
+function isPinned(r){ return !!pinnedIds[r._id]; }
+function recordText(r){
+  var lines = [r.book + (r.number ? " " + r.number + "番" : "")];
+  if(r.first) lines.push("初行: " + r.first);
+  if(r.tune) lines.push("TUNENAME: " + r.tune);
+  if(r.lit) lines.push("典礼日・分類: " + r.lit);
+  if(r.genre && r.genre !== r.lit) lines.push("分類: " + r.genre);
+  if(r.author) lines.push("作詞・出典: " + r.author);
+  if(r.composer) lines.push("作曲・編曲・出典: " + r.composer);
+  if(r.scripture) lines.push("聖句: " + r.scripture);
+  if(r.meter) lines.push("韻律: " + r.meter);
+  if(r.rights) lines.push("著作権: " + r.rights);
+  if(r.extra && r.extra !== r.scripture) lines.push("備考: " + r.extra);
+  return lines.join("\n");
+}
+function copyTextToClipboard(text, done){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+  } else {
+    fallback();
+  }
+}
+function flashButtonLabel(btn, label){
+  if(!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
+  btn.textContent = label;
+  clearTimeout(btn._flashTimer);
+  btn._flashTimer = setTimeout(function(){
+    btn.textContent = btn.getAttribute("data-label");
+  }, 2000);
+}
+function savePins(){
+  try{
+    localStorage.setItem(PIN_STORAGE_KEY, JSON.stringify(pinnedList.map(function(r){
+      return { book:r.book, number:r.number, first:r.first, tune:r.tune };
+    })));
+  }catch(e){ /* page-local pins only */ }
+}
+function loadPins(){
+  var saved = null;
+  try{ saved = JSON.parse(localStorage.getItem(PIN_STORAGE_KEY) || "null"); }catch(e){}
+  if(!Array.isArray(saved)) return;
+  saved.forEach(function(item){
+    if(!item) return;
+    for(var i = 0; i < DATA.length; i++){
+      var r = DATA[i];
+      if(r.book === item.book && r.number === item.number &&
+         r.first === item.first && r.tune === item.tune && !pinnedIds[r._id]){
+        pinnedList.push(r);
+        pinnedIds[r._id] = true;
+        break;
+      }
+    }
+  });
+}
+var pinPanel = document.getElementById("pinPanel");
+var pinListEl = document.getElementById("pinList");
+var pinCountEl = document.getElementById("pinCount");
+var pinStatusEl = document.getElementById("pinStatus");
+var pinStatusTimer = null;
+function setPinStatus(text){
+  pinStatusEl.textContent = text;
+  clearTimeout(pinStatusTimer);
+  if(text){
+    pinStatusTimer = setTimeout(function(){ pinStatusEl.textContent = ""; }, 3000);
+  }
+}
+function renderPins(){
+  pinPanel.hidden = pinnedList.length === 0;
+  pinCountEl.textContent = pinnedList.length ? "(" + pinnedList.length + "件)" : "";
+  pinListEl.innerHTML = pinnedList.map(function(r){
+    return '<li class="pin-item">' +
+      '<p class="pin-title">' + esc(r.book) + (r.number ? " " + esc(r.number) + "番" : "") + '</p>' +
+      (r.first ? '<p class="pin-first">' + esc(r.first) + '</p>' : "") +
+      (r.tune ? '<p class="pin-tune">' + esc(r.tune) + '</p>' : "") +
+      '<div class="pin-actions">' +
+      '<button type="button" class="pin-copy-btn" data-pin-copy="' + r._id +
+        '" aria-label="' + esc(r.book) + ' ' + esc(r.number) + '番の情報をコピー">コピー</button>' +
+      '<button type="button" class="pin-remove-btn" data-pin-remove="' + r._id +
+        '" aria-label="' + esc(r.book) + ' ' + esc(r.number) + '番のピン留めを解除">解除</button>' +
+      '</div></li>';
+  }).join("");
+}
+function refreshPinButtons(){
+  document.querySelectorAll(".pin-btn").forEach(function(btn){
+    var on = !!pinnedIds[btn.getAttribute("data-pin")];
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.textContent = on ? "ピン解除" : "ピン留め";
+    btn.setAttribute("data-label", btn.textContent);
+  });
+}
+function togglePin(r){
+  if(pinnedIds[r._id]){
+    delete pinnedIds[r._id];
+    pinnedList = pinnedList.filter(function(p){ return p._id !== r._id; });
+  } else {
+    pinnedIds[r._id] = true;
+    pinnedList.push(r);
+  }
+  savePins();
+  renderPins();
+  refreshPinButtons();
+}
+resultsEl.addEventListener("click", function(e){
+  var copyBtn = (e.target && e.target.closest) ? e.target.closest(".copy-card-btn") : null;
+  if(copyBtn){
+    var rec = DATA[parseInt(copyBtn.getAttribute("data-copy"), 10)];
+    if(rec){
+      copyTextToClipboard(recordText(rec), function(ok){
+        flashButtonLabel(copyBtn, ok ? "コピーしました" : "コピーできませんでした");
+      });
+    }
+    return;
+  }
+  var pinBtn = (e.target && e.target.closest) ? e.target.closest(".pin-btn") : null;
+  if(pinBtn){
+    var pinRec = DATA[parseInt(pinBtn.getAttribute("data-pin"), 10)];
+    if(pinRec) togglePin(pinRec);
+  }
+});
+pinListEl.addEventListener("click", function(e){
+  var copyBtn = (e.target && e.target.closest) ? e.target.closest("[data-pin-copy]") : null;
+  if(copyBtn){
+    var rec = DATA[parseInt(copyBtn.getAttribute("data-pin-copy"), 10)];
+    if(rec){
+      copyTextToClipboard(recordText(rec), function(ok){
+        setPinStatus(ok ? "コピーしました" : "コピーできませんでした");
+      });
+    }
+    return;
+  }
+  var removeBtn = (e.target && e.target.closest) ? e.target.closest("[data-pin-remove]") : null;
+  if(removeBtn){
+    var pinRec = DATA[parseInt(removeBtn.getAttribute("data-pin-remove"), 10)];
+    if(pinRec && pinnedIds[pinRec._id]) togglePin(pinRec);
+  }
+});
+document.getElementById("pinCopyAllBtn").addEventListener("click", function(){
+  if(!pinnedList.length) return;
+  copyTextToClipboard(pinnedList.map(recordText).join("\n\n"), function(ok){
+    setPinStatus(ok ? pinnedList.length + "件をコピーしました" : "コピーできませんでした");
+  });
+});
+document.getElementById("pinClearBtn").addEventListener("click", function(){
+  pinnedList = [];
+  pinnedIds = {};
+  savePins();
+  renderPins();
+  refreshPinButtons();
+  setPinStatus("ピン留めをすべて解除しました");
+});
+loadPins();
+renderPins();
 
 /* ---------- ranking (collapsed section near the notes) ----------
    Aggregated from DATA at load: composer/author entries are split on
