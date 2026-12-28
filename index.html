@@ -113,6 +113,7 @@
     padding:11px 40px 11px 14px;min-height:48px;
   }
   .query-box input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+  .query-box input::placeholder{font-size:14px;color:var(--ink-faint)}
   .clear-btn{
     position:absolute;right:4px;top:50%;transform:translateY(-50%);
     width:36px;height:36px;border:none;background:transparent;color:var(--ink-faint);
@@ -130,20 +131,20 @@
   .listen-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .listen-note{font-size:12px;color:var(--ink-faint)}
   /* LISTEN END */
-  .compat-btn,.copy-btn,.copy-card-btn,.pin-btn,.pin-copy-btn,.pin-remove-btn{
+  .compat-btn,.copy-btn,.copy-card-btn,.pin-btn,.pin-copy-btn,.pin-remove-btn,.pin-move-btn{
     appearance:none;border:1px solid var(--line-strong);background:var(--accent-soft);
     color:var(--accent);border-radius:999px;
     font:inherit;font-size:13px;font-weight:700;
     padding:6px 14px;min-height:36px;cursor:pointer;
   }
-  .compat-btn:hover,.copy-btn:hover,.copy-card-btn:hover,.pin-btn:hover,.pin-copy-btn:hover,.pin-remove-btn:hover{border-color:var(--accent)}
-  .compat-btn:focus-visible,.copy-btn:focus-visible,.copy-card-btn:focus-visible,.pin-btn:focus-visible,.pin-copy-btn:focus-visible,.pin-remove-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .compat-btn:hover,.copy-btn:hover,.copy-card-btn:hover,.pin-btn:hover,.pin-copy-btn:hover,.pin-remove-btn:hover,.pin-move-btn:hover:not(:disabled){border-color:var(--accent)}
+  .compat-btn:focus-visible,.copy-btn:focus-visible,.copy-card-btn:focus-visible,.pin-btn:focus-visible,.pin-copy-btn:focus-visible,.pin-remove-btn:focus-visible,.pin-move-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .copy-card-btn,.pin-btn{margin-left:8px}
   .pin-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
   .result-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
   .result-actions .listen-btn,.result-actions .key-range{margin-right:0}
   .result-actions .report-link-card,.result-actions .copy-card-btn,.result-actions .pin-btn{margin-left:0}
-  .pin-panel .pin-head{display:flex;align-items:baseline;gap:6px}
+  .pin-panel .pin-head{display:flex;align-items:center;gap:6px}
   .pin-count{font-size:13px;color:var(--ink-soft);font-weight:700}
   .pin-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
   .pin-status{font-size:13px;font-weight:700;color:var(--accent)}
@@ -153,7 +154,51 @@
   .pin-first{font-weight:700;overflow-wrap:anywhere}
   .pin-tune{font-size:12.5px;color:var(--ink-soft);overflow-wrap:anywhere}
   .pin-actions{display:flex;gap:8px;margin-top:6px}
-  .pin-copy-btn,.pin-remove-btn{font-size:12.5px;padding:4px 11px;min-height:32px}
+  .pin-copy-btn,.pin-remove-btn,.pin-move-btn{font-size:12.5px;padding:4px 11px;min-height:32px}
+  .pin-move-btn{padding:4px 9px}
+  .pin-move-btn:disabled{opacity:.4;cursor:default}
+  .pin-order{color:var(--accent);font-weight:700;margin-right:6px;font-variant-numeric:tabular-nums}
+  /* Pin tray as a slide-in drawer: the old in-aside tray sat below the
+     18-book list on PC and at the very bottom on mobile, so it was
+     easy to miss right after pinning. A fixed button with a count
+     badge is always in reach, and the drawer overlays instead of
+     taking layout width on either screen size. */
+  .pin-fab{
+    position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    z-index:60;display:inline-flex;align-items:center;gap:8px;
+    appearance:none;border:1px solid var(--accent);border-radius:999px;
+    background:var(--accent);color:var(--accent-ink);
+    font:inherit;font-size:14px;font-weight:700;
+    padding:11px 18px;min-height:48px;cursor:pointer;
+    box-shadow:0 6px 20px rgba(0,0,0,.28);
+  }
+  .pin-fab:hover{filter:brightness(1.08)}
+  .pin-fab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .pin-badge{
+    background:var(--accent-ink);color:var(--accent);border-radius:999px;
+    padding:0 9px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;
+  }
+  .pin-backdrop{
+    position:fixed;inset:0;z-index:61;background:rgba(10,12,18,.42);
+    opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s .22s;
+  }
+  .pin-backdrop.open{opacity:1;visibility:visible;transition:opacity .22s ease}
+  .pin-drawer{
+    position:fixed;top:0;right:0;z-index:62;height:100dvh;
+    width:min(370px,92vw);overflow-y:auto;overscroll-behavior:contain;
+    background:var(--surface);border-left:1px solid var(--line);
+    box-shadow:-10px 0 28px rgba(0,0,0,.22);
+    padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));
+    transform:translateX(105%);visibility:hidden;
+    transition:transform .22s ease,visibility 0s .22s;
+  }
+  .pin-drawer.open{transform:none;visibility:visible;transition:transform .22s ease}
+  .pin-drawer h2{font-family:"Noto Serif JP",serif;font-size:17px;font-weight:700}
+  .pin-close-btn{margin-left:auto}
+  body.pin-drawer-open{overflow:hidden}
+  @media (prefers-reduced-motion:reduce){
+    .pin-backdrop,.pin-backdrop.open,.pin-drawer,.pin-drawer.open{transition:none}
+  }
   .reset-btn{
     appearance:none;border:1px solid var(--line-strong);background:var(--surface);
     color:var(--ink-soft);border-radius:999px;
@@ -164,8 +209,13 @@
   .reset-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .book-field,.drill-field{grid-column:1/-1}
   .audio-field{grid-column:1/-1}
-  .audio-label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
-  .audio-label input{width:18px;height:18px;accent-color:var(--accent);flex:none}
+  .audio-label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:14px}
+  .audio-label input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+  .audio-label-text{flex:none;font-weight:600;padding-top:1px}
+  .check-field{grid-column:1/-1}
+  .check-label{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px}
+  .check-label input{width:18px;height:18px;margin:0;accent-color:var(--accent);flex:none}
+  .check-note{color:var(--ink-soft);font-size:12.5px}
   .audio-note{color:var(--ink-soft);font-size:12.5px}
   .audio-sep{color:var(--ink-soft);font-size:12.5px}
   .audio-max-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:14px}
@@ -470,7 +520,7 @@
           <div class="field">
             <label for="qScripture">聖句</label>
             <div class="query-box">
-              <input type="search" id="qScripture" autocomplete="off" list="scriptureBooks" placeholder="例: ヨハネ 15:15 / 詩編 23 / 知恵の書">
+              <input type="search" id="qScripture" autocomplete="off" list="scriptureBooks" placeholder="例: ヨハネ 15:15 / 詩編 23">
             <datalist id="scriptureBooks">
               <option value="創世記"></option>
               <option value="出エジプト記"></option>
@@ -568,8 +618,11 @@
             </div>
           </div>
           <div class="field audio-field">
-            <label class="audio-label" for="audioOnly"><input type="checkbox" id="audioOnly">音源ありのみ<span class="audio-sep">｜</span><span class="audio-note">「▶ 聴く」は曲・編曲とも著作権が切れているものの一部です。暫定処置として、讃美歌 (1954年版)・讃美歌第二編・讃美歌21の音源とTUNENAMEが一致する他歌集の曲と、編曲のみ著作権が存続する曲には「▶ 旋律のみ」を付け、和声を流さず旋律だけ再生します。音源ボタン横の調・旋律音域は音源側のもので、他歌集の曲ではその歌集の譜面と移調が異なる場合があります。「最高音が○以下」も音源の旋律の最高音で判定します (「▶ 旋律のみ」対象や他歌集の同TUNE曲も同じ音源で判定するため、その歌集の譜面とは移調が異なる場合があります)</span></label>
+            <label class="audio-label" for="audioOnly"><input type="checkbox" id="audioOnly"><span class="audio-label-text">音源ありのみ</span><span class="audio-sep">｜</span><span class="audio-note">「▶ 聴く」は曲・編曲とも著作権が切れているものの一部です。暫定処置として、讃美歌 (1954年版)・讃美歌第二編・讃美歌21の音源とTUNENAMEが一致する他歌集の曲と、編曲のみ著作権が存続する曲には「▶ 旋律のみ」を付け、和声を流さず旋律だけ再生します。音源ボタン横の調・旋律音域は音源側のもので、他歌集の曲ではその歌集の譜面と移調が異なる場合があります。「最高音が○以下」も音源の旋律の最高音で判定します (「▶ 旋律のみ」対象や他歌集の同TUNE曲も同じ音源で判定するため、その歌集の譜面とは移調が異なる場合があります)</span></label>
             <div class="audio-max-row"><label for="audioMax">最高音が</label><select id="audioMax"><option value="">指定なし</option><option value="72">C5以下</option><option value="74">D5以下</option><option value="75">E♭5以下</option><option value="76">E5以下</option><option value="77">F5以下</option></select><span class="audio-note">音源のある曲だけが対象です</span></div>
+          </div>
+          <div class="field check-field">
+            <label class="check-label" for="pinnedOnly"><input type="checkbox" id="pinnedOnly"><span class="audio-label-text">ピン留め曲のみ表示</span><span class="check-note">ピン留めした曲だけに絞り込みます (他の条件とAND)</span></label>
           </div>
           <div class="field book-field">
             <button type="button" class="book-toggle" id="bookToggle" aria-expanded="false" aria-controls="bookPanel">
@@ -585,7 +638,7 @@
             </div>
           </div>
         </div>
-        <p class="mode-note">入力した項目はすべて <strong>AND (すべて満たす)</strong> で組み合わされます。歌集は複数選べます。「季節・ジャンル」は教派や歌集で呼び方が分かれる分類を統一語で選べます (それぞれ1つまで、両方選ぶとAND、もう一度押すか「指定なし」で解除)。初行・典礼日/分類・作詞・出典・作曲・編曲・出典はスペース区切りで複数語ANDにできます。各項目内では <code>"…"</code> (フレーズ)・<code>-語</code> (除外)・<code>OR</code>・<code>()</code>・<code>*</code> (ワイルドカード)・<code>~語</code> (あいまい検索) も使え、番号は <code>100-200</code> のような範囲指定もできます。初行は漢字でもひらがなの読みでも引け、歴史的仮名遣いの歌集も現代仮名遣いの読みで引けます。TUNENAMEは長音記号・ウムラウト・アクセント記号の有無を区別しませんが、<strong>カンマの有無は区別します</strong>。韻律は部分一致で、略称 (<code>LM</code>・<code>CM</code>・<code>SM</code>) でも引けます。聖句は章節や範囲でも指定できます。詳しくは<a href="#notes">「収録範囲と注記」</a>をご覧ください。検索条件はURLに反映されるので、「リンクをコピー」で同じ検索結果を共有できます。韻律のある曲は「互換TUNEを探す」ボタンで、その韻律と完全一致する曲だけを一覧できます。各カードの「コピー」でその曲の情報をテキストとしてコピーでき、「ピン留め」した曲は検索条件を変えても画面脇 (狭い画面では下部) のトレイに残ります。一部の曲には「▶ 聴く」ボタンがあり、ブラウザで旋律と和声を再生できます (曲・編曲とも著作権が切れているもののみ)。暫定処置として、他歌集とTUNENAMEが一致する曲や編曲のみ著作権が存続する曲には「▶ 旋律のみ」ボタンがあり、旋律だけを再生します。「音源ありのみ」にチェックを入れると、聴ける曲だけに絞り込めます。</p>
+        <p class="mode-note">入力した項目はすべて <strong>AND (すべて満たす)</strong> で組み合わされます。歌集は複数選べます。「季節・ジャンル」は教派や歌集で呼び方が分かれる分類を統一語で選べます (それぞれ1つまで、両方選ぶとAND、もう一度押すか「指定なし」で解除)。初行・典礼日/分類・作詞・出典・作曲・編曲・出典はスペース区切りで複数語ANDにできます。各項目内では <code>"…"</code> (フレーズ)・<code>-語</code> (除外)・<code>OR</code>・<code>()</code>・<code>*</code> (ワイルドカード)・<code>~語</code> (あいまい検索) も使え、番号は <code>100-200</code> のような範囲指定もできます。初行は漢字でもひらがなの読みでも引け、歴史的仮名遣いの歌集も現代仮名遣いの読みで引けます。TUNENAMEは長音記号・ウムラウト・アクセント記号の有無を区別しませんが、<strong>カンマの有無は区別します</strong>。韻律は部分一致で、略称 (<code>LM</code>・<code>CM</code>・<code>SM</code>) でも引けます。聖句は章節や範囲でも指定できます。詳しくは<a href="#notes">「収録範囲と注記」</a>をご覧ください。検索条件はURLに反映されるので、「リンクをコピー」で同じ検索結果を共有できます。韻律のある曲は「互換TUNEを探す」ボタンで、その韻律と完全一致する曲だけを一覧できます。各カードの「コピー」でその曲の情報をテキストとしてコピーでき、「ピン留め」した曲は検索条件を変えても残り、右下の「ピン留め」ボタンから開くトレイで並べ替え・まとめてコピーができ、「ピン留め曲のみ表示」で絞り込めます。一部の曲には「▶ 聴く」ボタンがあり、ブラウザで旋律と和声を再生できます (曲・編曲とも著作権が切れているもののみ)。暫定処置として、他歌集とTUNENAMEが一致する曲や編曲のみ著作権が存続する曲には「▶ 旋律のみ」ボタンがあり、旋律だけを再生します。「音源ありのみ」にチェックを入れると、聴ける曲だけに絞り込めます。</p>
         <div class="cond-actions"><span class="copy-status" id="copyStatus" aria-live="polite"></span><button type="button" class="copy-btn" id="copyLinkBtn">リンクをコピー</button><button type="button" class="reset-btn" id="resetBtn">条件をすべてクリア</button></div>
       </section>
 
@@ -603,17 +656,20 @@
         <table class="book-table" id="bookTable"></table>
         <p class="ok-note">読み取れなかった本: <span class="ok">なし</span> (対象18冊すべてを読み取りました)</p>
       </section>
-      <section class="panel pin-panel" id="pinPanel" aria-label="ピン留めした曲" hidden>
-        <div class="pin-head"><h2>ピン留め</h2><span class="pin-count" id="pinCount"></span></div>
-        <div class="pin-tools">
-          <button type="button" class="copy-btn" id="pinCopyAllBtn">まとめてコピー</button>
-          <button type="button" class="reset-btn" id="pinClearBtn">全部解除</button>
-          <span class="pin-status" id="pinStatus" aria-live="polite"></span>
-        </div>
-        <ul class="pin-list" id="pinList"></ul>
-      </section>
     </aside>
   </div>
+
+  <button type="button" class="pin-fab" id="pinFab" aria-haspopup="dialog" aria-controls="pinPanel" aria-expanded="false" hidden>ピン留め<span class="pin-badge" id="pinBadge">0</span></button>
+  <div class="pin-backdrop" id="pinBackdrop" hidden></div>
+  <section class="pin-panel pin-drawer" id="pinPanel" role="dialog" aria-modal="true" aria-label="ピン留めした曲" aria-hidden="true">
+    <div class="pin-head"><h2>ピン留め</h2><span class="pin-count" id="pinCount"></span><button type="button" class="reset-btn pin-close-btn" id="pinCloseBtn" aria-label="ピン留めを閉じる">閉じる ✕</button></div>
+    <div class="pin-tools">
+      <button type="button" class="copy-btn" id="pinCopyAllBtn">まとめてコピー</button>
+      <button type="button" class="reset-btn" id="pinClearBtn">全部解除</button>
+      <span class="pin-status" id="pinStatus" aria-live="polite"></span>
+    </div>
+    <ul class="pin-list" id="pinList"></ul>
+  </section>
 
   <section class="notes" id="notes" aria-label="収録範囲と注記">
     <h2>収録範囲と注記</h2>
@@ -623,7 +679,7 @@
     <ul class="note-list">
       <li><strong>検索:</strong> 入力した項目はすべてAND (すべて満たす) で組み合わされます。歌集はチェックしたものだけが検索対象になります (複数選べます)。初行・典礼日・分類・作詞・出典・作曲・編曲・出典は、スペースで区切ると複数の語をすべて含む曲に絞り込めます。季節とジャンルはそれぞれ1つまで選べ、両方選ぶとANDになります。もう一度押すか「指定なし」で解除できます。検索条件はURLに反映されるので、「リンクをコピー」で同じ検索結果を共有できます。</li>
       <li><strong>検索演算子:</strong> 各項目の中では、Google検索式の演算子も使えます (項目どうしは従来どおりANDです)。<code>"主よ みもとに"</code> のように引用符で囲むと、スペースを無視した連続一致 (フレーズ一致) になります。初行では表記・読み・現代仮名遣いの読みのいずれかで連続していればヒットします。<code>-語</code> は除外で、<code>-"…"</code> や <code>-(…)</code> と書くとフレーズやグループごと除外できます (マイナスは直後の語だけにかかるため、スペースを含むTUNENAMEの除外は <code>-"ERHALT UNS, HERR"</code> のように引用符で囲んでください)。<code>OR</code> は大文字のときだけ演算子になり、小文字の <code>or</code> は通常の語として扱います。<code>()</code> でグループ化でき、優先順位は <code>()</code>、<code>-</code>、スペース (AND)、<code>OR</code> の順です。<code>*</code> は0文字以上の任意の文字列に一致するワイルドカードで、語頭・語尾・語中のどこでも使えます (例: TUNENAME <code>ST*LE</code>)。<code>~語</code> はあいまい検索で、対象文字列の一部がその語と編集距離1以内 (置換・挿入・削除が1回まで。入れ替えは2回として数えます) ならヒットします。吸収・正規化後の語が8文字以上の場合は距離2まで許容し、2文字以下の語は通常の部分一致になります。番号欄では <code>100-200</code> (100番から200番)、<code>100-</code> (100番以上)、<code>-200</code> (200番以下) の範囲指定ができます。枝番のある番号は数値部分で判定します (例: <code>96A</code> は96、<code>S15</code>・<code>p.15</code> は15、<code>45第一譜</code> は45として扱います)。左が右より大きい <code>24-1</code> のような形は範囲ではなく枝番としてそのまま検索します。番号欄の <code>-200</code> は「200番以下」であって除外ではないため、番号を除外するときは <code>-(100-200)</code> のように書いてください。演算子を使っても各項目の照合 (韻律の略称展開、聖句の章節・範囲包含、分類の統一語、TUNENAMEのカンマ区別とアクセント吸収など) はそのまま働きます。分類の統一語は、語が統一語そのもの (例: <code>クリスマス</code>) のときに統一語として照合し、<code>*</code> や <code>~</code> を付けた場合は分類の文字列そのものへの照合になります。聖句では語ごとに書名・章節を判定し、<code>*</code> と <code>~</code> は書名の部分にかかります。TUNENAME・韻律・聖句では、演算子で区切られていない連続した語はひとつのフレーズとして扱うため、<code>ERHALT UNS HERR</code> が <code>ERHALT UNS, HERR</code> にヒットすることはありません。引用符や括弧が閉じていないなど、演算子の書き方が正しくない場合は、演算子なしの通常の検索として扱います。</li>
-      <li><strong>コピーとピン留め:</strong> 各結果カードの「コピー」ボタンで、その曲の歌集名・番号・初行・TUNENAME・分類・作詞・出典・作曲・編曲・出典・聖句・韻律・著作権などを整形したテキストとしてコピーできます (空欄の項目は省略されます)。「ピン留め」した曲は画面脇 (狭い画面では結果の下部) のトレイに表示され、検索条件を変えても残ります。トレイからは個別の解除・全部解除と、ピンした曲すべてのまとめてコピーができます。ピン留めはこのブラウザに保存され、再訪時にも残ります (保存できない環境ではページを開いている間だけ保持されます)。</li>
+      <li><strong>コピーとピン留め:</strong> 各結果カードの「コピー」ボタンで、その曲の歌集名・番号・初行・TUNENAME・分類・作詞・出典・作曲・編曲・出典・聖句・韻律・著作権などを整形したテキストとしてコピーできます (空欄の項目は省略されます)。「ピン留め」した曲は検索条件を変えても残り、画面右下に件数バッジ付きの「ピン留め」ボタンが現れます。ボタンを押すと横からトレイが開き、個別の解除・全部解除、↑↓ボタンでの並べ替え (礼拝の式順など)、ピンした曲すべてのまとめてコピーができます。まとめてコピーはトレイの並び順で出力されます。「ピン留め曲のみ表示」にチェックを入れると、ピン留めした曲だけに絞り込めます (他の検索条件とANDで組み合わされ、URLにも反映されます。韻律で検索していない場合はトレイの並び順で表示されます)。ピン留めとその並び順はこのブラウザに保存され、再訪時にも残ります (保存できない環境ではページを開いている間だけ保持されます)。</li>
       <li><strong>照合の吸収:</strong> 作詞・出典と作曲・編曲・出典は大文字・小文字とアクセント記号の有無を区別しません (例: <code>Konig</code> で <code>König</code> も引けます)。TUNENAMEも大文字・小文字と長音記号・ウムラウト・アクセント記号の有無を区別しません (例: <code>IMAYO</code> でも <code>IMAYŌ</code>、<code>SCHONSTER</code> で <code>SCHÖNSTER</code>) が、<strong>カンマの有無は区別します</strong> (<code>ERHALT UNS HERR</code> と <code>ERHALT UNS, HERR</code> は別の曲)。初行・典礼日・分類・作詞・出典・作曲・編曲・出典・聖句は、漢字の字体の違い (異体字・新旧字体) も区別しません (例: <code>高田三郎</code> でも <code>髙田三郎</code> でも同じ曲)。</li>
       <li><strong>著作権:</strong> 讃美歌 (1954年版)・讃美歌第二編・讃美歌21・こどもさんびか改訂版は、日本キリスト教団出版局の公式著作権一覧 (2026年11月1日現在) に基づき「詞PD・曲PD」「詞存続・曲PD」のように表示します。詞は原詞と日本語歌詞／訳詞の両方、曲と編曲・和声は分けて判定し、編曲だけに権利が残るものは「曲PD・編曲存続」と表示します。新聖歌は巻末の著作権一覧表 (p.1019-1024) に基づき、記載のないものは詞・曲ともPDと表示します (日本基督教団讃美歌委員会の承認を得て掲載とあるものは権利存続として扱います)。新撰讃美歌 (1890年版)・聖公会讃美歌 (1891年版)・改訂古今聖歌集 (1922年版) は全曲PDとして表示します。讃美歌1903年版第一篇・讃美歌第二篇 (1910年版) は歌詞版のみ国立国会図書館デジタルコレクションでPD公開されており、詞と曲はPD、編曲は、著作権の確認できた歌集に同じTUNENAMEで編曲の権利が残らないものがある曲を除き未確認として表示します。典礼聖歌は作曲者の分かる曲を詞・曲とも存続として表示します。他の歌集は未入力です。</li>
       <li><strong>誤植の扱い:</strong> 本の索引などの誤植と思われる綴りは、正しい綴りに直して収録し、本にあった綴りも「(本: …)」と併記して残しています。どちらの綴りでも検索できます。</li>
@@ -682,6 +738,7 @@
           <li><strong>2026年12月23日:</strong> 情報提供フォームの指摘により、作詞・出典欄にPsalm出典があり聖句欄が空欄だった25曲 (こどもさんびか改訂版32番、聖歌(総合版)23曲、The Hymnal 1982 688番) の聖句欄に対応する詩編の参照を補いました。</li>
           <li><strong>2026年12月29日:</strong> 検索フォーム下の説明を短くし、詳しい説明と具体例をこの「収録範囲と注記」へ移しました。</li>
           <li><strong>2026年12月29日:</strong> 結果カードへのテキストコピーと、検索条件を変えても残るピン留め (トレイ表示・まとめてコピー) を追加しました。</li>
+          <li><strong>2026年12月29日:</strong> ピン留めトレイを右下の固定ボタン (件数バッジ付き) から横に開くドロワー形式にし、トレイ内の並べ替えと「ピン留め曲のみ表示」の絞り込みを追加しました。あわせて聖句欄のプレースホルダーと「音源ありのみ」の間隔を直しました。</li>
           <li><strong>2026年12月29日:</strong> 各項目内での検索演算子 (<code>"…"</code> フレーズ一致・<code>-語</code> 除外・<code>OR</code>・<code>()</code>・<code>*</code> ワイルドカード・<code>~語</code> あいまい検索) と、番号の範囲指定 (<code>100-200</code> など) を追加しました。</li>
         </ul>
         歌集ごとの索引・由来は下の差分参照。元の索引ファイル自体は公開していません。</li>
@@ -1180,7 +1237,7 @@ function findDrill(list, label){
   });
 });
 
-var state = { tune:"", meter:"", meterExact:false, first:"", lit:"", num:"", author:"", composer:"", scripture:"", season:"", genre:"", audioOnly:false, audioMax:0, books:{} };
+var state = { tune:"", meter:"", meterExact:false, first:"", lit:"", num:"", author:"", composer:"", scripture:"", season:"", genre:"", audioOnly:false, audioMax:0, pinnedOnly:false, books:{} };
 BOOK_ORDER.forEach(function(b){ state.books[b] = true; });
 
 var tuneInput = document.getElementById("qTune");
@@ -1204,6 +1261,7 @@ var seasonChips = document.getElementById("seasonChips");
 var genreChips = document.getElementById("genreChips");
 var audioOnlyInput = document.getElementById("audioOnly");
 var audioMaxInput = document.getElementById("audioMax");
+var pinnedOnlyInput = document.getElementById("pinnedOnly");
 var bookInputs = {};
 var resultsEl = document.getElementById("results");
 var resultsHead = document.getElementById("resultsHead");
@@ -1300,6 +1358,7 @@ function syncURL(){
     if(state.genre) params.set("genre", state.genre);
     if(state.audioOnly) params.set("audio", "1");
     if(state.audioMax) params.set("maxNote", String(state.audioMax));
+    if(state.pinnedOnly) params.set("pinned", "1");
     var sel = selectedBooks();
     if(sel.length !== BOOK_ORDER.length) params.set("books", sel.join(","));
     var qs = params.toString();
@@ -1327,6 +1386,8 @@ function restoreFromURL(){
   var maxNoteParam = parseInt(params.get("maxNote"), 10);
   state.audioMax = [72,74,75,76,77].indexOf(maxNoteParam) >= 0 ? maxNoteParam : 0;
   if(audioMaxInput) audioMaxInput.value = state.audioMax ? String(state.audioMax) : "";
+  state.pinnedOnly = params.get("pinned") === "1";
+  if(pinnedOnlyInput) pinnedOnlyInput.checked = state.pinnedOnly;
   if(params.has("books")){
     var wanted = {};
     (params.get("books") || "").split(",").forEach(function(name){
@@ -2168,6 +2229,7 @@ function matches(r){
   }
   if(state.first && !fieldMatches("first", state.first, r)) return false;
   if(state.lit && !fieldMatches("lit", state.lit, r)) return false;
+  if(state.pinnedOnly && !pinnedIds[r._id]) return false;
   if(state.audioOnly && !hasAudio(r)) return false;
   if(state.audioMax && !(audioHighestMidi(r) && audioHighestMidi(r) <= state.audioMax)) return false;
   if(state.season && !drillMatches(r, findDrill(SEASONS, state.season))) return false;
@@ -2258,7 +2320,7 @@ function audioHighestMidi(r){
 var AUDIO_MAX_LABELS = {72:"C5",74:"D5",75:"E♭5",76:"E5",77:"F5"};
 function hasConditions(){
   return !!(state.tune || state.meter || state.first || state.lit || state.num || state.author || state.composer || state.scripture ||
-            state.season || state.genre || state.audioOnly || state.audioMax ||
+            state.season || state.genre || state.audioOnly || state.audioMax || state.pinnedOnly ||
             selectedBooks().length !== BOOK_ORDER.length);
 }
 
@@ -2278,6 +2340,7 @@ function render(){
   drillSummary.textContent = drillSummaryText;
   if(audioOnlyInput.checked !== state.audioOnly) audioOnlyInput.checked = state.audioOnly;
   if(audioMaxInput && audioMaxInput.value !== (state.audioMax ? String(state.audioMax) : "")) audioMaxInput.value = state.audioMax ? String(state.audioMax) : "";
+  if(pinnedOnlyInput && pinnedOnlyInput.checked !== state.pinnedOnly) pinnedOnlyInput.checked = state.pinnedOnly;
   drillToggle.title = drillSummaryText;
   ["season", "genre"].forEach(function(key){
     drillChipBtns[key].forEach(function(item){
@@ -2304,7 +2367,13 @@ function render(){
      8686 (CM) is not interleaved with 8686 7686 or 8686D (DCM); within
      one meter, the usual book/number order (the index tiebreak) is kept.
      Without a meter query the usual order stands. */
-  if(normMeter(state.meter)){
+  if(state.pinnedOnly && !normMeter(state.meter)){
+    /* Pinned-only results follow the tray order (e.g. service order),
+       so reordering the tray reorders this list too. */
+    var pinOrder = {};
+    pinnedList.forEach(function(r, idx){ pinOrder[r._id] = idx; });
+    hits.sort(function(a, b){ return pinOrder[a._id] - pinOrder[b._id]; });
+  } else if(normMeter(state.meter)){
     hits = hits.map(function(r, idx){ return [r, idx]; }).sort(function(a, b){
       var ma = String(a[0].meter || ""), mb = String(b[0].meter || "");
       if(ma < mb) return -1;
@@ -2328,6 +2397,7 @@ function render(){
   if(state.author) parts.push("作詞・出典「" + state.author + "」");
   if(state.composer) parts.push("作曲・編曲・出典「" + state.composer + "」");
   if(state.scripture) parts.push("聖句「" + state.scripture + "」");
+  if(state.pinnedOnly) parts.push("ピン留め曲のみ");
   if(state.audioOnly) parts.push("音源ありのみ");
   if(state.audioMax) parts.push("最高音が" + (AUDIO_MAX_LABELS[state.audioMax] || state.audioMax) + "以下 (音源)");
   hitDetail.textContent = parts.join(" · ");
@@ -2342,7 +2412,9 @@ function render(){
   if(hits.length===0){
     resultsEl.innerHTML = selBooks.length === 0
       ? '<div class="empty-state"><p class="big">歌集が選択されていません</p><p>「歌集」を開いて、検索対象にする歌集にチェックを入れてください。</p></div>'
-      : '<div class="empty-state"><p class="big">見つかりませんでした</p><p>条件を減らすか、検索語を変えてお試しください。</p>' + zeroHitHint(selBooks) + '</div>';
+      : (state.pinnedOnly && pinnedList.length === 0)
+        ? '<div class="empty-state"><p class="big">ピン留めした曲がありません</p><p>結果カードの「ピン留め」で曲を留めると、ここに表示されます。</p></div>'
+        : '<div class="empty-state"><p class="big">見つかりませんでした</p><p>条件を減らすか、検索語を変えてお試しください。</p>' + zeroHitHint(selBooks) + '</div>';
     return;
   }
 
@@ -2519,13 +2591,17 @@ audioOnlyInput.addEventListener("change", function(){
   state.audioOnly = audioOnlyInput.checked;
   render();
 });
+if(pinnedOnlyInput) pinnedOnlyInput.addEventListener("change", function(){
+  state.pinnedOnly = pinnedOnlyInput.checked;
+  render();
+});
 if(audioMaxInput) audioMaxInput.addEventListener("change", function(){
   state.audioMax = parseInt(audioMaxInput.value, 10) || 0;
   render();
 });
 document.getElementById("resetBtn").addEventListener("click", function(){
   tuneInput.value = ""; meterInput.value = ""; firstInput.value = ""; litInput.value = ""; numInput.value = ""; authorInput.value = ""; composerInput.value = ""; scriptureInput.value = "";
-  state.tune = ""; state.meter = ""; state.meterExact = false; state.first = ""; state.lit = ""; state.num = ""; state.author = ""; state.composer = ""; state.scripture = ""; state.season = ""; state.genre = ""; state.audioOnly = false; audioOnlyInput.checked = false; state.audioMax = 0; if(audioMaxInput) audioMaxInput.value = "";
+  state.tune = ""; state.meter = ""; state.meterExact = false; state.first = ""; state.lit = ""; state.num = ""; state.author = ""; state.composer = ""; state.scripture = ""; state.season = ""; state.genre = ""; state.audioOnly = false; audioOnlyInput.checked = false; state.audioMax = 0; if(audioMaxInput) audioMaxInput.value = ""; state.pinnedOnly = false; if(pinnedOnlyInput) pinnedOnlyInput.checked = false;
   BOOK_ORDER.forEach(function(b){ state.books[b] = true; bookInputs[b].checked = true; });
   render();
   tuneInput.focus();
@@ -2541,7 +2617,7 @@ function searchOnly(field, value, meterExact){
     else { p[1].value = ""; state[p[0]] = ""; }
   });
   state.meterExact = !!(meterExact && field === "meter" && value);
-  state.season = ""; state.genre = ""; state.audioOnly = false; audioOnlyInput.checked = false; state.audioMax = 0; if(audioMaxInput) audioMaxInput.value = "";
+  state.season = ""; state.genre = ""; state.audioOnly = false; audioOnlyInput.checked = false; state.audioMax = 0; if(audioMaxInput) audioMaxInput.value = ""; state.pinnedOnly = false; if(pinnedOnlyInput) pinnedOnlyInput.checked = false;
   render();
   var panel = document.querySelector(".search-panel");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2710,11 +2786,13 @@ copyLinkBtn.addEventListener("click", function(){
 
 /* ---------- card copy & pins ----------
    Each result card can copy its displayed information as plain text
-   and can be pinned into the tray in the aside (below the results on
-   narrow screens). Pins survive search-condition changes and, where
-   localStorage is available, revisits; they are stored as
-   book/number/first-line/TUNENAME so a data update that renumbers
-   rows does not silently point at a different hymn. */
+   and can be pinned into the tray, which opens as a slide-in drawer
+   from a fixed count-badge button (the old in-aside tray hid below
+   the book list / at the page bottom). Pins survive search-condition
+   changes and, where localStorage is available, revisits; they are
+   stored as book/number/first-line/TUNENAME, in tray order, so a
+   data update that renumbers rows does not silently point at a
+   different hymn. */
 var PIN_STORAGE_KEY = "hymn-index-pins-v1";
 var pinnedList = [];
 var pinnedIds = {};
@@ -2789,6 +2867,31 @@ var pinPanel = document.getElementById("pinPanel");
 var pinListEl = document.getElementById("pinList");
 var pinCountEl = document.getElementById("pinCount");
 var pinStatusEl = document.getElementById("pinStatus");
+var pinFab = document.getElementById("pinFab");
+var pinBadge = document.getElementById("pinBadge");
+var pinBackdrop = document.getElementById("pinBackdrop");
+var pinCloseBtn = document.getElementById("pinCloseBtn");
+var pinDrawerOpen = false;
+function setPinDrawer(open){
+  pinDrawerOpen = !!open && pinnedList.length > 0;
+  pinPanel.classList.toggle("open", pinDrawerOpen);
+  pinPanel.setAttribute("aria-hidden", pinDrawerOpen ? "false" : "true");
+  pinBackdrop.hidden = !pinDrawerOpen;
+  pinBackdrop.classList.toggle("open", pinDrawerOpen);
+  pinFab.setAttribute("aria-expanded", pinDrawerOpen ? "true" : "false");
+  document.body.classList.toggle("pin-drawer-open", pinDrawerOpen);
+  if(pinDrawerOpen){
+    pinCloseBtn.focus();
+  } else if(open === false && document.activeElement && pinPanel.contains(document.activeElement)){
+    pinFab.focus();
+  }
+}
+pinFab.addEventListener("click", function(){ setPinDrawer(!pinDrawerOpen); });
+pinCloseBtn.addEventListener("click", function(){ setPinDrawer(false); });
+pinBackdrop.addEventListener("click", function(){ setPinDrawer(false); });
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && pinDrawerOpen) setPinDrawer(false);
+});
 var pinStatusTimer = null;
 function setPinStatus(text){
   pinStatusEl.textContent = text;
@@ -2798,20 +2901,49 @@ function setPinStatus(text){
   }
 }
 function renderPins(){
-  pinPanel.hidden = pinnedList.length === 0;
+  pinFab.hidden = pinnedList.length === 0;
+  pinBadge.textContent = String(pinnedList.length);
+  pinFab.setAttribute("aria-label", "ピン留めした曲を開く (" + pinnedList.length + "件)");
+  if(pinnedList.length === 0 && pinDrawerOpen) setPinDrawer(false);
   pinCountEl.textContent = pinnedList.length ? "(" + pinnedList.length + "件)" : "";
-  pinListEl.innerHTML = pinnedList.map(function(r){
+  pinListEl.innerHTML = pinnedList.map(function(r, idx){
+    var label = esc(r.book) + ' ' + esc(r.number) + '番';
     return '<li class="pin-item">' +
-      '<p class="pin-title">' + esc(r.book) + (r.number ? " " + esc(r.number) + "番" : "") + '</p>' +
+      '<p class="pin-title"><span class="pin-order">' + (idx + 1) + '.</span>' + esc(r.book) + (r.number ? " " + esc(r.number) + "番" : "") + '</p>' +
       (r.first ? '<p class="pin-first">' + esc(r.first) + '</p>' : "") +
       (r.tune ? '<p class="pin-tune">' + esc(r.tune) + '</p>' : "") +
       '<div class="pin-actions">' +
+      '<button type="button" class="pin-move-btn" data-pin-move="-1" data-pin-id="' + r._id + '"' +
+        (idx === 0 ? ' disabled' : '') +
+        ' aria-label="' + label + 'を上へ移動">↑</button>' +
+      '<button type="button" class="pin-move-btn" data-pin-move="1" data-pin-id="' + r._id + '"' +
+        (idx === pinnedList.length - 1 ? ' disabled' : '') +
+        ' aria-label="' + label + 'を下へ移動">↓</button>' +
       '<button type="button" class="pin-copy-btn" data-pin-copy="' + r._id +
-        '" aria-label="' + esc(r.book) + ' ' + esc(r.number) + '番の情報をコピー">コピー</button>' +
+        '" aria-label="' + label + 'の情報をコピー">コピー</button>' +
       '<button type="button" class="pin-remove-btn" data-pin-remove="' + r._id +
-        '" aria-label="' + esc(r.book) + ' ' + esc(r.number) + '番のピン留めを解除">解除</button>' +
+        '" aria-label="' + label + 'のピン留めを解除">解除</button>' +
       '</div></li>';
   }).join("");
+}
+function movePin(id, dir){
+  var idx = -1;
+  pinnedList.forEach(function(r, i){ if(r._id === id) idx = i; });
+  var next = idx + dir;
+  if(idx < 0 || next < 0 || next >= pinnedList.length) return;
+  var tmp = pinnedList[idx];
+  pinnedList[idx] = pinnedList[next];
+  pinnedList[next] = tmp;
+  savePins();
+  renderPins();
+  if(state.pinnedOnly) render();
+  /* keep keyboard focus on the moved item's move button */
+  var btn = pinListEl.querySelector('[data-pin-move="' + dir + '"][data-pin-id="' + id + '"]');
+  if(btn && !btn.disabled) btn.focus();
+  else {
+    var alt = pinListEl.querySelector('[data-pin-move="' + (-dir) + '"][data-pin-id="' + id + '"]');
+    if(alt) alt.focus();
+  }
 }
 function refreshPinButtons(){
   document.querySelectorAll(".pin-btn").forEach(function(btn){
@@ -2832,6 +2964,7 @@ function togglePin(r){
   savePins();
   renderPins();
   refreshPinButtons();
+  if(state.pinnedOnly) render();
 }
 resultsEl.addEventListener("click", function(e){
   var copyBtn = (e.target && e.target.closest) ? e.target.closest(".copy-card-btn") : null;
@@ -2851,6 +2984,12 @@ resultsEl.addEventListener("click", function(e){
   }
 });
 pinListEl.addEventListener("click", function(e){
+  var moveBtn = (e.target && e.target.closest) ? e.target.closest("[data-pin-move]") : null;
+  if(moveBtn && !moveBtn.disabled){
+    movePin(parseInt(moveBtn.getAttribute("data-pin-id"), 10),
+            parseInt(moveBtn.getAttribute("data-pin-move"), 10));
+    return;
+  }
   var copyBtn = (e.target && e.target.closest) ? e.target.closest("[data-pin-copy]") : null;
   if(copyBtn){
     var rec = DATA[parseInt(copyBtn.getAttribute("data-pin-copy"), 10)];
@@ -2879,6 +3018,7 @@ document.getElementById("pinClearBtn").addEventListener("click", function(){
   savePins();
   renderPins();
   refreshPinButtons();
+  if(state.pinnedOnly) render();
   setPinStatus("ピン留めをすべて解除しました");
 });
 loadPins();
