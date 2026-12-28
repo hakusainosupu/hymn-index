@@ -433,7 +433,7 @@
           <div class="field">
             <label for="qNum">番号</label>
             <div class="query-box">
-              <input type="search" id="qNum" autocomplete="off" placeholder="例: 45 / S15 / p.15">
+              <input type="search" id="qNum" autocomplete="off" placeholder="例: 45 / S15 / p.15 / 100-200">
               <button type="button" class="clear-btn" data-clear="qNum" aria-label="番号の入力を消す">✕</button>
             </div>
           </div>
@@ -569,7 +569,7 @@
             </div>
           </div>
         </div>
-        <p class="mode-note">入力した項目はすべて <strong>AND (すべて満たす)</strong> で組み合わされます。歌集は複数選べます。「季節・ジャンル」は教派や歌集で呼び方が分かれる分類を統一語で選べます (それぞれ1つまで、両方選ぶとAND、もう一度押すか「指定なし」で解除)。初行・典礼日/分類・作詞・出典・作曲・編曲・出典はスペース区切りで複数語ANDにできます。初行は漢字でもひらがなの読みでも引け、歴史的仮名遣いの歌集も現代仮名遣いの読みで引けます。TUNENAMEは長音記号・ウムラウト・アクセント記号の有無を区別しませんが、<strong>カンマの有無は区別します</strong>。韻律は部分一致で、略称 (<code>LM</code>・<code>CM</code>・<code>SM</code>) でも引けます。聖句は章節や範囲でも指定できます。詳しくは<a href="#notes">「収録範囲と注記」</a>をご覧ください。検索条件はURLに反映されるので、「リンクをコピー」で同じ検索結果を共有できます。韻律のある曲は「互換TUNEを探す」ボタンで、その韻律と完全一致する曲だけを一覧できます。一部の曲には「▶ 聴く」ボタンがあり、ブラウザで旋律と和声を再生できます (曲・編曲とも著作権が切れているもののみ)。暫定処置として、他歌集とTUNENAMEが一致する曲や編曲のみ著作権が存続する曲には「▶ 旋律のみ」ボタンがあり、旋律だけを再生します。「音源ありのみ」にチェックを入れると、聴ける曲だけに絞り込めます。</p>
+        <p class="mode-note">入力した項目はすべて <strong>AND (すべて満たす)</strong> で組み合わされます。歌集は複数選べます。「季節・ジャンル」は教派や歌集で呼び方が分かれる分類を統一語で選べます (それぞれ1つまで、両方選ぶとAND、もう一度押すか「指定なし」で解除)。初行・典礼日/分類・作詞・出典・作曲・編曲・出典はスペース区切りで複数語ANDにできます。各項目内では <code>"…"</code> (フレーズ)・<code>-語</code> (除外)・<code>OR</code>・<code>()</code>・<code>*</code> (ワイルドカード)・<code>~語</code> (あいまい検索) も使え、番号は <code>100-200</code> のような範囲指定もできます。初行は漢字でもひらがなの読みでも引け、歴史的仮名遣いの歌集も現代仮名遣いの読みで引けます。TUNENAMEは長音記号・ウムラウト・アクセント記号の有無を区別しませんが、<strong>カンマの有無は区別します</strong>。韻律は部分一致で、略称 (<code>LM</code>・<code>CM</code>・<code>SM</code>) でも引けます。聖句は章節や範囲でも指定できます。詳しくは<a href="#notes">「収録範囲と注記」</a>をご覧ください。検索条件はURLに反映されるので、「リンクをコピー」で同じ検索結果を共有できます。韻律のある曲は「互換TUNEを探す」ボタンで、その韻律と完全一致する曲だけを一覧できます。一部の曲には「▶ 聴く」ボタンがあり、ブラウザで旋律と和声を再生できます (曲・編曲とも著作権が切れているもののみ)。暫定処置として、他歌集とTUNENAMEが一致する曲や編曲のみ著作権が存続する曲には「▶ 旋律のみ」ボタンがあり、旋律だけを再生します。「音源ありのみ」にチェックを入れると、聴ける曲だけに絞り込めます。</p>
         <div class="cond-actions"><span class="copy-status" id="copyStatus" aria-live="polite"></span><button type="button" class="copy-btn" id="copyLinkBtn">リンクをコピー</button><button type="button" class="reset-btn" id="resetBtn">条件をすべてクリア</button></div>
       </section>
 
@@ -597,6 +597,7 @@
     <h3>共通事項</h3>
     <ul class="note-list">
       <li><strong>検索:</strong> 入力した項目はすべてAND (すべて満たす) で組み合わされます。歌集はチェックしたものだけが検索対象になります (複数選べます)。初行・典礼日・分類・作詞・出典・作曲・編曲・出典は、スペースで区切ると複数の語をすべて含む曲に絞り込めます。季節とジャンルはそれぞれ1つまで選べ、両方選ぶとANDになります。もう一度押すか「指定なし」で解除できます。検索条件はURLに反映されるので、「リンクをコピー」で同じ検索結果を共有できます。</li>
+      <li><strong>検索演算子:</strong> 各項目の中では、Google検索式の演算子も使えます (項目どうしは従来どおりANDです)。<code>"主よ みもとに"</code> のように引用符で囲むと、スペースを無視した連続一致 (フレーズ一致) になります。初行では表記・読み・現代仮名遣いの読みのいずれかで連続していればヒットします。<code>-語</code> は除外で、<code>-"…"</code> や <code>-(…)</code> と書くとフレーズやグループごと除外できます (マイナスは直後の語だけにかかるため、スペースを含むTUNENAMEの除外は <code>-"ERHALT UNS, HERR"</code> のように引用符で囲んでください)。<code>OR</code> は大文字のときだけ演算子になり、小文字の <code>or</code> は通常の語として扱います。<code>()</code> でグループ化でき、優先順位は <code>()</code>、<code>-</code>、スペース (AND)、<code>OR</code> の順です。<code>*</code> は0文字以上の任意の文字列に一致するワイルドカードで、語頭・語尾・語中のどこでも使えます (例: TUNENAME <code>ST*LE</code>)。<code>~語</code> はあいまい検索で、対象文字列の一部がその語と編集距離1以内 (置換・挿入・削除が1回まで。入れ替えは2回として数えます) ならヒットします。吸収・正規化後の語が8文字以上の場合は距離2まで許容し、2文字以下の語は通常の部分一致になります。番号欄では <code>100-200</code> (100番から200番)、<code>100-</code> (100番以上)、<code>-200</code> (200番以下) の範囲指定ができます。枝番のある番号は数値部分で判定します (例: <code>96A</code> は96、<code>S15</code>・<code>p.15</code> は15、<code>45第一譜</code> は45として扱います)。左が右より大きい <code>24-1</code> のような形は範囲ではなく枝番としてそのまま検索します。番号欄の <code>-200</code> は「200番以下」であって除外ではないため、番号を除外するときは <code>-(100-200)</code> のように書いてください。演算子を使っても各項目の照合 (韻律の略称展開、聖句の章節・範囲包含、分類の統一語、TUNENAMEのカンマ区別とアクセント吸収など) はそのまま働きます。分類の統一語は、語が統一語そのもの (例: <code>クリスマス</code>) のときに統一語として照合し、<code>*</code> や <code>~</code> を付けた場合は分類の文字列そのものへの照合になります。聖句では語ごとに書名・章節を判定し、<code>*</code> と <code>~</code> は書名の部分にかかります。TUNENAME・韻律・聖句では、演算子で区切られていない連続した語はひとつのフレーズとして扱うため、<code>ERHALT UNS HERR</code> が <code>ERHALT UNS, HERR</code> にヒットすることはありません。引用符や括弧が閉じていないなど、演算子の書き方が正しくない場合は、演算子なしの通常の検索として扱います。</li>
       <li><strong>照合の吸収:</strong> 作詞・出典と作曲・編曲・出典は大文字・小文字とアクセント記号の有無を区別しません (例: <code>Konig</code> で <code>König</code> も引けます)。TUNENAMEも大文字・小文字と長音記号・ウムラウト・アクセント記号の有無を区別しません (例: <code>IMAYO</code> でも <code>IMAYŌ</code>、<code>SCHONSTER</code> で <code>SCHÖNSTER</code>) が、<strong>カンマの有無は区別します</strong> (<code>ERHALT UNS HERR</code> と <code>ERHALT UNS, HERR</code> は別の曲)。初行・典礼日・分類・作詞・出典・作曲・編曲・出典・聖句は、漢字の字体の違い (異体字・新旧字体) も区別しません (例: <code>高田三郎</code> でも <code>髙田三郎</code> でも同じ曲)。</li>
       <li><strong>著作権:</strong> 讃美歌 (1954年版)・讃美歌第二編・讃美歌21・こどもさんびか改訂版は、日本キリスト教団出版局の公式著作権一覧 (2026年11月1日現在) に基づき「詞PD・曲PD」「詞存続・曲PD」のように表示します。詞は原詞と日本語歌詞／訳詞の両方、曲と編曲・和声は分けて判定し、編曲だけに権利が残るものは「曲PD・編曲存続」と表示します。新聖歌は巻末の著作権一覧表 (p.1019-1024) に基づき、記載のないものは詞・曲ともPDと表示します (日本基督教団讃美歌委員会の承認を得て掲載とあるものは権利存続として扱います)。新撰讃美歌 (1890年版)・聖公会讃美歌 (1891年版)・改訂古今聖歌集 (1922年版) は全曲PDとして表示します。讃美歌1903年版第一篇・讃美歌第二篇 (1910年版) は歌詞版のみ国立国会図書館デジタルコレクションでPD公開されており、詞と曲はPD、編曲は、著作権の確認できた歌集に同じTUNENAMEで編曲の権利が残らないものがある曲を除き未確認として表示します。典礼聖歌は作曲者の分かる曲を詞・曲とも存続として表示します。他の歌集は未入力です。</li>
       <li><strong>誤植の扱い:</strong> 本の索引などの誤植と思われる綴りは、正しい綴りに直して収録し、本にあった綴りも「(本: …)」と併記して残しています。どちらの綴りでも検索できます。</li>
@@ -654,6 +655,7 @@
           <li><strong>2026年12月22日:</strong> 情報提供フォームの指摘により、改訂古今聖歌集(1922) 12・13番のTUNENAMEをST.表記に統一し、同27番の韻律を7575Dに修正、作曲者Tyngの綴りをTheodosiusに修正しました (S. KEVINは別曲の可能性があるため保留)。</li>
           <li><strong>2026年12月23日:</strong> 情報提供フォームの指摘により、作詞・出典欄にPsalm出典があり聖句欄が空欄だった25曲 (こどもさんびか改訂版32番、聖歌(総合版)23曲、The Hymnal 1982 688番) の聖句欄に対応する詩編の参照を補いました。</li>
           <li><strong>2026年12月29日:</strong> 検索フォーム下の説明を短くし、詳しい説明と具体例をこの「収録範囲と注記」へ移しました。</li>
+          <li><strong>2026年12月29日:</strong> 各項目内での検索演算子 (<code>"…"</code> フレーズ一致・<code>-語</code> 除外・<code>OR</code>・<code>()</code>・<code>*</code> ワイルドカード・<code>~語</code> あいまい検索) と、番号の範囲指定 (<code>100-200</code> など) を追加しました。</li>
         </ul>
         歌集ごとの索引・由来は下の差分参照。元の索引ファイル自体は公開していません。</li>
       <li><strong>音源再生:</strong> 一部の曲には「▶ 聴く」ボタンがあり、ブラウザで旋律と和声を再生できます (曲・編曲とも著作権が切れているもののみ)。暫定処置として、讃美歌 (1954年版)・讃美歌第二編・讃美歌21の音源とTUNENAMEが一致する他歌集の曲と、編曲のみ著作権が存続する曲には「▶ 旋律のみ」ボタンがあり、旋律だけを再生します。和声が歌集ごとに異なる場合があるためです。音源データはボタンを押したときに読み込みます。「音源ありのみ」にチェックを入れると、聴ける曲だけに絞り込めます。</li>
@@ -1059,26 +1061,6 @@ function kanjiYomiVariants(term){
   if(!converted) return [];
   return variants.filter(function(v, idx){ return variants.indexOf(v) === idx; });
 }
-/* First-line query terms with every form they may match as: the term
-   itself plus its converted readings, raw (for highlighting) and
-   normalized (for matching). Cached, since matches() runs per record. */
-var _firstTermsCache = {src: null, terms: null};
-function firstQueryTerms(){
-  if(_firstTermsCache.src !== state.first){
-    _firstTermsCache.src = state.first;
-    _firstTermsCache.terms = splitTerms(state.first).map(function(term){
-      var raw = [term].concat(kanjiYomiVariants(term));
-      var norm = [];
-      raw.forEach(function(form){
-        var nf = normFirst(form);
-        if(nf && norm.indexOf(nf) < 0) norm.push(nf);
-      });
-      return {raw: raw, norm: norm};
-    });
-  }
-  return _firstTermsCache.terms;
-}
-
 /* Hymn numbers: case-insensitive, whitespace ignored.
    A digits-only query also matches the digit part of numbers
    such as "45第一譜", "S15" or "p.15" (leading zeros ignored). */
@@ -1340,36 +1322,72 @@ function esc(s){
   });
 }
 
-/* highlight the raw (un-normalized) match where feasible */
+/* highlight the raw (un-normalized) match where feasible;
+   rawQ may be one term or an array of positive operator terms */
 function highlightTune(text, rawQ){
   var t = String(text||"");
-  if(!rawQ) return esc(t);
-  var nq = normTune(rawQ), nt = normTune(t);
-  var i = nt.indexOf(nq);
-  if(i<0) return esc(t);
-  return esc(t.slice(0,i)) + "<mark>" + esc(t.slice(i,i+nq.length)) + "</mark>" + esc(t.slice(i+nq.length));
+  var terms = Array.isArray(rawQ) ? rawQ : (rawQ ? [rawQ] : []);
+  if(!terms.length) return esc(t);
+  var nt = normTune(t), ranges = [];
+  terms.forEach(function(term){
+    var nq = normTune(term);
+    if(!nq) return;
+    var i = nt.indexOf(nq);
+    if(i >= 0) ranges.push([i, i + nq.length - 1]);
+  });
+  if(!ranges.length) return esc(t);
+  ranges.sort(function(a,b){ return a[0]-b[0]; });
+  var merged = [ranges[0].slice()];
+  for(var m=1;m<ranges.length;m++){
+    var last = merged[merged.length-1];
+    if(ranges[m][0] <= last[1]+1){ last[1] = Math.max(last[1], ranges[m][1]); }
+    else merged.push(ranges[m].slice());
+  }
+  var out = "", pos = 0;
+  merged.forEach(function(rg){
+    out += esc(t.slice(pos, rg[0])) + "<mark>" + esc(t.slice(rg[0], rg[1]+1)) + "</mark>";
+    pos = rg[1]+1;
+  });
+  out += esc(t.slice(pos));
+  return out;
 }
 
 /* highlight the meter match, mapping normalized positions back to the
-   original text (spaces/parentheses in the original are skipped over) */
+   original text (spaces/parentheses in the original are skipped over);
+   rawQ may be one term or an array of positive operator terms */
 function highlightMeter(text, rawQ){
   var t = String(text||"");
-  if(!rawQ) return esc(t);
-  var nq = normMeter(rawQ);
-  if(!nq) return esc(t);
+  var terms = Array.isArray(rawQ) ? rawQ : (rawQ ? [rawQ] : []);
+  if(!terms.length) return esc(t);
   var map = [], norm = "";
   for(var k=0;k<t.length;k++){
     var ch = meterChar(t[k]);
     if(ch){ map.push(k); norm += ch; }
   }
-  var i = norm.indexOf(nq);
-  if(i<0){
+  var ranges = [], aliasOnly = false;
+  terms.forEach(function(term){
+    var nq = normMeter(term);
+    if(!nq) return;
+    var i = norm.indexOf(nq);
+    if(i >= 0) ranges.push([map[i], map[i+nq.length-1]]);
     /* matched through the LM/CM/SM abbreviation of a bare meter */
-    return meterSearchNorm(t).indexOf(nq) >= 0
-      ? "<mark>" + esc(t) + "</mark>" : esc(t);
+    else if(meterSearchNorm(t).indexOf(nq) >= 0) aliasOnly = true;
+  });
+  if(!ranges.length) return aliasOnly ? "<mark>" + esc(t) + "</mark>" : esc(t);
+  ranges.sort(function(a,b){ return a[0]-b[0]; });
+  var merged = [ranges[0].slice()];
+  for(var m=1;m<ranges.length;m++){
+    var last = merged[merged.length-1];
+    if(ranges[m][0] <= last[1]+1){ last[1] = Math.max(last[1], ranges[m][1]); }
+    else merged.push(ranges[m].slice());
   }
-  var start = map[i], end = map[i+nq.length-1];
-  return esc(t.slice(0,start)) + "<mark>" + esc(t.slice(start,end+1)) + "</mark>" + esc(t.slice(end+1));
+  var out = "", pos = 0;
+  merged.forEach(function(rg){
+    out += esc(t.slice(pos, rg[0])) + "<mark>" + esc(t.slice(rg[0], rg[1]+1)) + "</mark>";
+    pos = rg[1]+1;
+  });
+  out += esc(t.slice(pos));
+  return out;
 }
 
 /* highlight the first occurrence of every term in a whitespace-insensitive field */
@@ -1389,9 +1407,10 @@ function highlightText(text, terms, normFn){
     var nq = normFn(term);
     if(!nq) return;
     var j = norm.indexOf(nq);
-    if(j<0 && normFn === normFirst){
-      /* The term matched the kana reading rather than the displayed line:
-         highlight the longest part of it that does appear in the line
+    if(j<0){
+      /* The term matched another form of the field (the kana reading
+         of a first line, a fuzzy match, ...) rather than the displayed
+         text: highlight the longest part of it that does appear
          (e.g. よみもとに within 主よみもとに for しゅよみもとに). */
       outer:
       for(var len=nq.length-1; len>=2; len--){
@@ -1421,25 +1440,49 @@ function highlightText(text, terms, normFn){
   return out;
 }
 
-/* highlight the matching part of a hymn number */
+/* highlight the matching part of a hymn number; rawQ may be one term
+   or an array of positive operator terms (a range term marks the
+   whole number) */
 function highlightNum(text, rawQ){
   var t = String(text||"");
-  if(!rawQ) return esc(t);
-  var nq = normNum(rawQ), nt = normNum(t);
-  if(!nq) return esc(t);
-  var i = nt.indexOf(nq);
-  if(i >= 0){
-    return esc(t.slice(0,i)) + "<mark>" + esc(t.slice(i,i+nq.length)) + "</mark>" + esc(t.slice(i+nq.length));
-  }
-  if(/^\d+$/.test(nq)){
-    var re = /\d+/g, m;
-    while((m = re.exec(t)) !== null){
-      if(stripZeros(m[0]) === stripZeros(nq)){
-        return esc(t.slice(0,m.index)) + "<mark>" + esc(m[0]) + "</mark>" + esc(t.slice(m.index + m[0].length));
+  var terms = Array.isArray(rawQ) ? rawQ : (rawQ ? [rawQ] : []);
+  if(!terms.length) return esc(t);
+  var ranges = [];
+  terms.forEach(function(term){
+    var range = (typeof parseNumRange === "function") ? parseNumRange(term) : null;
+    if(range){
+      if(numRangeMatches(t, range)) ranges.push([0, t.length - 1]);
+      return;
+    }
+    var nq = normNum(term), nt = normNum(t);
+    if(!nq) return;
+    var i = nt.indexOf(nq);
+    if(i >= 0){ ranges.push([i, i + nq.length - 1]); return; }
+    if(/^\d+$/.test(nq)){
+      var re = /\d+/g, m;
+      while((m = re.exec(t)) !== null){
+        if(stripZeros(m[0]) === stripZeros(nq)){
+          ranges.push([m.index, m.index + m[0].length - 1]);
+          break;
+        }
       }
     }
+  });
+  if(!ranges.length) return esc(t);
+  ranges.sort(function(a,b){ return a[0]-b[0]; });
+  var merged = [ranges[0].slice()];
+  for(var m2=1;m2<ranges.length;m2++){
+    var last = merged[merged.length-1];
+    if(ranges[m2][0] <= last[1]+1){ last[1] = Math.max(last[1], ranges[m2][1]); }
+    else merged.push(ranges[m2].slice());
   }
-  return esc(t);
+  var out = "", pos = 0;
+  merged.forEach(function(rg){
+    out += esc(t.slice(pos, rg[0])) + "<mark>" + esc(t.slice(rg[0], rg[1]+1)) + "</mark>";
+    pos = rg[1]+1;
+  });
+  out += esc(t.slice(pos));
+  return out;
 }
 
 /* compound search: every filled field must match (AND);
@@ -1583,89 +1626,527 @@ function scriptureMatches(r, q){
   for(var i=0;i<refs.length;i++){ if(refMatchesQuery(refs[i], q)) return true; }
   return false;
 }
-var _sqCache = { raw:null, q:null };
-function currentScriptureQuery(){
-  if(_sqCache.raw !== state.scripture){
-    _sqCache = { raw:state.scripture, q:parseScriptureQuery(state.scripture) };
-  }
-  return _sqCache.q;
-}
-/* highlight each reference that matches the scripture query */
+/* highlight each reference that matches a scripture query;
+   q may be one parsed query or an array of them (operator terms) */
 function scriptureHtml(r, q){
+  var queries = Array.isArray(q) ? q : (q ? [q] : []);
   return String(r.scripture||"").split(";").map(function(part){
     var t = part.trim(), h = esc(t);
-    if(q){
+    if(queries.length){
       var p = parseScriptureRef(t);
-      if(p && refMatchesQuery(p, q)) h = "<mark>" + h + "</mark>";
+      if(p && queries.some(function(query){ return refMatchesQuery(p, query); })){
+        h = "<mark>" + h + "</mark>";
+      }
     }
     return h;
   }).join("; ");
 }
 
+/* ---------- in-field search operators ----------
+   Each text field also accepts Google-style operators within the field
+   (fields themselves still combine with AND):
+     "phrase"  contiguous match ignoring spaces (for 初行, against the
+               line, its reading, or the modernized reading)
+     -term     exclusion; -"phrase" and -(...) exclude a phrase/group.
+               The minus binds to the next term only, so excluding a
+               multi-word TUNENAME needs quotes: -"ERHALT UNS, HERR".
+     OR        uppercase only; lowercase "or" is an ordinary word
+     ( ... )   grouping; precedence is () > - > space (AND) > OR
+     *         wildcard, any run of characters, anywhere in a term
+     ~term     fuzzy: some substring of the target within edit distance
+               1 of the term (distance 2 when the normalized term is
+               8+ characters; terms of 2 or fewer characters match
+               exactly, so a 1-character fuzzy term cannot match all).
+               Substitution/insertion/deletion count 1 each, so a
+               transposition counts 2.
+   The number field additionally accepts ranges: 100-200, 100- (at
+   least 100) and -200 (at most 200), judged by the numeric part of
+   the hymn number (96A -> 96, S15 -> 15, p.15 -> 15, 45第一譜 -> 45).
+   A hyphenated form whose left side exceeds the right (24-1) is a
+   branch number, not a range, and is searched as-is. In the number
+   field -200 is the range, not an exclusion; exclude with -(...).
+   Input with no operators keeps the legacy field semantics exactly
+   (whole-string TUNENAME/meter/scripture matching with comma
+   sensitivity, meter abbreviations, scripture chapter/verse ranges,
+   unified classification terms, space-separated AND terms in 初行 /
+   典礼日・分類 / 作詞・出典 / 作曲・編曲・出典). In TUNENAME / 韻律 /
+   聖句, consecutive bare words still form one phrase term, so
+   ERHALT UNS HERR does not match ERHALT UNS, HERR; OR, -, and ()
+   separate terms. Syntactically invalid input (unbalanced quotes or
+   parentheses, a dangling OR, ...) falls back to the legacy search. */
+function fuzzyMaxDist(patLen){
+  return patLen <= 2 ? 0 : (patLen <= 7 ? 1 : 2);
+}
+/* Approximate substring match (Sellers' algorithm): true when some
+   substring of text is within maxDist edits of pat. */
+function approxSubstring(text, pat, maxDist){
+  if(!pat) return false;
+  if(text.indexOf(pat) >= 0) return true;
+  if(maxDist === 0 || !text) return false;
+  var m = pat.length, prev = [], cur = [], i, j;
+  for(j = 0; j <= m; j++) prev[j] = j;
+  for(i = 1; i <= text.length; i++){
+    cur[0] = 0;
+    var rowMin = cur[0];
+    for(j = 1; j <= m; j++){
+      var cost = text.charAt(i - 1) === pat.charAt(j - 1) ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      if(cur[j] < rowMin) rowMin = cur[j];
+    }
+    if(cur[m] <= maxDist) return true;
+    var tmp = prev; prev = cur; cur = tmp;
+  }
+  return false;
+}
+function wildcardRegex(normPat){
+  var src = normPat.split("*").map(function(part){
+    return part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }).join(".*");
+  return new RegExp(src);
+}
+/* Match one normalized pattern against one normalized target.
+   compiled: {norm, fuzzy, re} (re set when norm contains *). */
+function patternMatches(text, compiled){
+  if(!text || !compiled.norm) return false;
+  if(compiled.re) return compiled.re.test(text);
+  if(compiled.fuzzy) return approxSubstring(text, compiled.norm, fuzzyMaxDist(compiled.norm.length));
+  return text.indexOf(compiled.norm) >= 0;
+}
+function compilePattern(norm, fuzzy){
+  return { norm:norm, fuzzy:!!fuzzy,
+           re: norm.indexOf("*") >= 0 ? wildcardRegex(norm) : null };
+}
+function ensureFirstNorm(r){
+  if(r._nf === undefined){
+    r._nf = normFirst(r.first);
+    r._ny = r.yomi ? normFirst(r.yomi) : "";
+    r._nya = r.yomiAlt ? normFirst(r.yomiAlt) : "";
+  }
+}
+/* Number range leaf: 100-200 / 100- / -200 (full-width digits and
+   －–—〜~ separators accepted). Returns {lo, hi} or null when the
+   text is not a range (including branch numbers like 24-1). */
+function parseNumRange(text){
+  var t = String(text || "")
+    .replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/[－–—〜~]/g, "-").replace(/\s+/g, "");
+  var m = t.match(/^(\d*)-(\d*)$/);
+  if(!m || (!m[1] && !m[2])) return null;
+  var lo = m[1] ? parseInt(m[1], 10) : null;
+  var hi = m[2] ? parseInt(m[2], 10) : null;
+  if(lo !== null && hi !== null && lo > hi) return null;
+  return { lo:lo, hi:hi };
+}
+function numRangeMatches(recNum, range){
+  var m = String(recNum || "").match(/\d+/);
+  if(!m) return false;
+  var n = parseInt(m[0], 10);
+  if(range.lo !== null && n < range.lo) return false;
+  if(range.hi !== null && n > range.hi) return false;
+  return true;
+}
+/* One leaf term of an operator query, as a record matcher. The leaf
+   keeps each field's own normalization and special matching. */
+function makeLeafMatcher(field, text, fuzzy){
+  if(field === "tune"){
+    var pt = compilePattern(normTune(text), fuzzy);
+    return function(r){
+      if(!r.tune) return false;
+      if(r._ntune === undefined) r._ntune = normTune(r.tune);
+      return patternMatches(r._ntune, pt);
+    };
+  }
+  if(field === "meter"){
+    var pm = compilePattern(normMeter(text), fuzzy);
+    return function(r){
+      if(!r.meter) return false;
+      if(r._nmeter === undefined){
+        r._nmeter = normMeter(r.meter);
+        r._nmeterSearch = meterSearchNorm(r.meter);
+      }
+      /* Plain and wildcard terms see the abbreviation-augmented form
+         (LM finds a bare 8888); a fuzzy term of 3+ characters is
+         compared with the meter itself, so the "|" separator and the
+         abbreviation cannot take part in the edit distance. */
+      if(pm.fuzzy && !pm.re && pm.norm.length >= 3){
+        return patternMatches(r._nmeterSearch, compilePattern(pm.norm, false)) ||
+               approxSubstring(r._nmeter, pm.norm, fuzzyMaxDist(pm.norm.length));
+      }
+      return patternMatches(r._nmeterSearch, pm);
+    };
+  }
+  if(field === "first"){
+    var forms = [text].concat(kanjiYomiVariants(text));
+    var pats = [];
+    forms.forEach(function(form){
+      var nf = normFirst(form);
+      if(nf && !pats.some(function(p){ return p.norm === nf; })){
+        pats.push(compilePattern(nf, fuzzy));
+      }
+    });
+    return function(r){
+      ensureFirstNorm(r);
+      for(var i = 0; i < pats.length; i++){
+        if(patternMatches(r._nf, pats[i]) || patternMatches(r._ny, pats[i]) ||
+           patternMatches(r._nya, pats[i])) return true;
+      }
+      return false;
+    };
+  }
+  if(field === "lit"){
+    if(!fuzzy && text.indexOf("*") < 0){
+      var def = findDrill(SEASONS, text) || findDrill(GENRES, text);
+      if(def) return function(r){ return drillMatches(r, def); };
+    }
+    var pl = compilePattern(normText(text), fuzzy);
+    return function(r){ return patternMatches(classText(r), pl); };
+  }
+  if(field === "author" || field === "composer"){
+    var pc = compilePattern(normComposer(text), fuzzy);
+    var cacheKey = field === "author" ? "_nauthor" : "_ncomposer";
+    return function(r){
+      if(!r[field]) return false;
+      if(r[cacheKey] === undefined) r[cacheKey] = normComposer(r[field]);
+      return patternMatches(r[cacheKey], pc);
+    };
+  }
+  if(field === "scripture"){
+    var q = parseScriptureQuery(text);
+    if(!q) return function(){ return false; };
+    var bookPat = (fuzzy || q.book.indexOf("*") >= 0)
+      ? compilePattern(normText(q.book), fuzzy) : null;
+    return function(r){
+      if(!r.scripture) return false;
+      var refs = scriptureRefs(r);
+      for(var i = 0; i < refs.length; i++){
+        if(bookPat){
+          if(!patternMatches(normText(refs[i].book), bookPat)) continue;
+          if(refMatchesQuery(refs[i], { book:"", chapter:q.chapter, verse:q.verse })) return true;
+        } else if(refMatchesQuery(refs[i], q)) return true;
+      }
+      return false;
+    };
+  }
+  if(field === "num"){
+    var range = parseNumRange(text);
+    if(range && !fuzzy){
+      return function(r){ return numRangeMatches(r.number, range); };
+    }
+    if(fuzzy || text.indexOf("*") >= 0){
+      var pn = compilePattern(normNum(text), fuzzy);
+      return function(r){ return patternMatches(normNum(r.number), pn); };
+    }
+    return function(r){ return numMatches(r.number, text); };
+  }
+  return function(){ return false; };
+}
+/* Legacy (operator-free) field matchers: the pre-operator semantics,
+   unchanged. */
+function makeLegacyMatcher(field, raw){
+  if(field === "tune"){
+    var nq = normTune(raw);
+    return function(r){
+      if(!r.tune) return false;
+      if(r._ntune === undefined) r._ntune = normTune(r.tune);
+      return r._ntune.indexOf(nq) >= 0;
+    };
+  }
+  if(field === "meter"){
+    var nm = normMeter(raw);
+    return function(r){
+      if(!r.meter) return false;
+      if(r._nmeterSearch === undefined) r._nmeterSearch = meterSearchNorm(r.meter);
+      return r._nmeterSearch.indexOf(nm) >= 0;
+    };
+  }
+  if(field === "first"){
+    var termForms = splitTerms(raw).map(function(term){
+      var norm = [];
+      [term].concat(kanjiYomiVariants(term)).forEach(function(form){
+        var nf = normFirst(form);
+        if(nf && norm.indexOf(nf) < 0) norm.push(nf);
+      });
+      return norm;
+    });
+    return function(r){
+      ensureFirstNorm(r);
+      for(var i = 0; i < termForms.length; i++){
+        var forms = termForms[i], ok = forms.length === 0;
+        for(var f = 0; f < forms.length && !ok; f++){
+          if(r._nf.indexOf(forms[f]) >= 0 || r._ny.indexOf(forms[f]) >= 0 ||
+             r._nya.indexOf(forms[f]) >= 0) ok = true;
+        }
+        if(!ok) return false;
+      }
+      return true;
+    };
+  }
+  if(field === "lit"){
+    var lt = splitTerms(raw);
+    return function(r){
+      var nl = classText(r);
+      for(var j = 0; j < lt.length; j++){
+        var def = findDrill(SEASONS, lt[j]) || findDrill(GENRES, lt[j]);
+        if(def){ if(!drillMatches(r, def)) return false; }
+        else if(nl.indexOf(normText(lt[j])) < 0) return false;
+      }
+      return true;
+    };
+  }
+  if(field === "author" || field === "composer"){
+    var terms = splitTerms(raw).map(function(t){ return normComposer(t); });
+    var cacheKey = field === "author" ? "_nauthor" : "_ncomposer";
+    return function(r){
+      if(!r[field]) return false;
+      if(r[cacheKey] === undefined) r[cacheKey] = normComposer(r[field]);
+      for(var i = 0; i < terms.length; i++){
+        if(r[cacheKey].indexOf(terms[i]) < 0) return false;
+      }
+      return true;
+    };
+  }
+  if(field === "scripture"){
+    var q = parseScriptureQuery(raw);
+    return function(r){
+      if(!r.scripture) return false;
+      return scriptureMatches(r, q);
+    };
+  }
+  if(field === "num"){
+    return function(r){ return numMatches(r.number, raw); };
+  }
+  return function(){ return true; };
+}
+/* Tokenizer. Returns null on an unterminated quote. A leading - or ~
+   is an operator only when directly attached to what follows; inside
+   a word (MOUNTAIN-SIDE, Saint-Saëns) they are ordinary characters.
+   In the number field, -<digit> starts a range word, not exclusion. */
+function tokenizeQuery(raw, field){
+  var tokens = [], i = 0, s = String(raw || "");
+  while(i < s.length){
+    var c = s.charAt(i);
+    if(/[\s\u3000]/.test(c)){ i++; continue; }
+    if(c === "(" || c === "（"){ tokens.push({ t:"(" }); i++; continue; }
+    if(c === ")" || c === "）"){ tokens.push({ t:")" }); i++; continue; }
+    if(c === '"' || c === "“"){
+      var close = c === '"' ? '"' : "”";
+      var end = s.indexOf(close, i + 1);
+      if(end < 0) return null;
+      tokens.push({ t:"leaf", text:s.slice(i + 1, end), phrase:true, fuzzy:false });
+      i = end + 1;
+      continue;
+    }
+    if((c === "-" || c === "－" || c === "−") && i + 1 < s.length &&
+       !/[\s\u3000]/.test(s.charAt(i + 1)) &&
+       !(field === "num" && /[0-9０-９]/.test(s.charAt(i + 1)))){
+      tokens.push({ t:"not" }); i++; continue;
+    }
+    if((c === "~" || c === "～") && i + 1 < s.length &&
+       !/[\s\u3000]/.test(s.charAt(i + 1)) && field !== "num"){
+      tokens.push({ t:"fuzzy" }); i++; continue;
+    }
+    var j = i;
+    while(j < s.length && !/[\s\u3000()（）"“”]/.test(s.charAt(j))) j++;
+    var word = s.slice(i, j);
+    if(word === "OR") tokens.push({ t:"or" });
+    else tokens.push({ t:"leaf", text:word, phrase:false, fuzzy:false });
+    i = j;
+  }
+  return tokens;
+}
+function queryHasOperators(tokens, field){
+  for(var i = 0; i < tokens.length; i++){
+    var tk = tokens[i];
+    if(tk.t !== "leaf") return true;
+    if(tk.phrase || tk.text.indexOf("*") >= 0) return true;
+    if(field === "num" && parseNumRange(tk.text)) return true;
+  }
+  return false;
+}
+/* Recursive descent: OR < AND (juxtaposition) < NOT < primary.
+   In TUNENAME / 韻律 / 聖句, consecutive leaf terms of one AND segment
+   merge into a single phrase term (fuzzy if any of them is). */
+function parseQueryTokens(tokens, field){
+  var pos = 0;
+  var phraseField = field === "tune" || field === "meter" || field === "scripture";
+  function peek(){ return pos < tokens.length ? tokens[pos] : null; }
+  function parseOr(){
+    var left = parseAnd();
+    if(!left) return null;
+    if(!peek() || peek().t !== "or") return left;
+    var children = [left];
+    while(peek() && peek().t === "or"){
+      pos++;
+      var right = parseAnd();
+      if(!right) return null;
+      children.push(right);
+    }
+    return { type:"or", children:children };
+  }
+  function parseAnd(){
+    var items = [];
+    while(peek() && peek().t !== "or" && peek().t !== ")"){
+      var item = parseUnary();
+      if(!item) return null;
+      items.push(item);
+    }
+    if(!items.length) return null;
+    if(phraseField){
+      var merged = [];
+      items.forEach(function(item){
+        var last = merged[merged.length - 1];
+        if(item.type === "leaf" && last && last.type === "leaf"){
+          last.text += " " + item.text;
+          last.fuzzy = last.fuzzy || item.fuzzy;
+        } else merged.push(item);
+      });
+      items = merged;
+    }
+    return items.length === 1 ? items[0] : { type:"and", children:items };
+  }
+  function parseUnary(){
+    var tk = peek();
+    if(!tk) return null;
+    if(tk.t === "not"){
+      pos++;
+      var operand = parseUnary();
+      if(!operand) return null;
+      return { type:"not", child:operand };
+    }
+    if(tk.t === "fuzzy"){
+      pos++;
+      var next = peek();
+      if(!next || next.t !== "leaf" || !next.text.trim()) return null;
+      pos++;
+      return { type:"leaf", text:next.text, fuzzy:true };
+    }
+    return parsePrimary();
+  }
+  function parsePrimary(){
+    var tk = peek();
+    if(!tk) return null;
+    if(tk.t === "("){
+      pos++;
+      var node = parseOr();
+      if(!node || !peek() || peek().t !== ")") return null;
+      pos++;
+      return node;
+    }
+    if(tk.t === "leaf"){
+      if(!tk.text.trim()) return null;
+      pos++;
+      return { type:"leaf", text:tk.text, fuzzy:false };
+    }
+    return null;
+  }
+  var root = parseOr();
+  if(!root || pos !== tokens.length) return null;
+  return root;
+}
+function compileQueryNode(node, field){
+  if(node.type === "leaf") return makeLeafMatcher(field, node.text, node.fuzzy);
+  if(node.type === "not"){
+    var inner = compileQueryNode(node.child, field);
+    return function(r){ return !inner(r); };
+  }
+  var fns = node.children.map(function(child){ return compileQueryNode(child, field); });
+  if(node.type === "and"){
+    return function(r){
+      for(var i = 0; i < fns.length; i++) if(!fns[i](r)) return false;
+      return true;
+    };
+  }
+  return function(r){
+    for(var i = 0; i < fns.length; i++) if(fns[i](r)) return true;
+    return false;
+  };
+}
+function collectPositiveLeaves(node, negated, out){
+  if(node.type === "leaf"){
+    if(!negated) out.push(node);
+  } else if(node.type === "not"){
+    collectPositiveLeaves(node.child, !negated, out);
+  } else {
+    node.children.forEach(function(child){ collectPositiveLeaves(child, negated, out); });
+  }
+}
+/* Compile one field's input into {match, highlightTerms,
+   scriptureQueries}, cached per field. Operator-free input and
+   invalid operator syntax use the legacy matcher. */
+var _queryCache = {};
+function compileFieldQuery(field, raw){
+  var cached = _queryCache[field];
+  if(cached && cached.raw === raw) return cached.compiled;
+  var tokens = tokenizeQuery(raw, field);
+  var root = (tokens && queryHasOperators(tokens, field))
+    ? parseQueryTokens(tokens, field) : null;
+  var compiled;
+  if(root){
+    var leaves = [];
+    collectPositiveLeaves(root, false, leaves);
+    compiled = {
+      match: compileQueryNode(root, field),
+      highlightTerms: leaves.map(function(leaf){
+        return leaf.text.split("*").sort(function(a, b){ return b.length - a.length; })[0];
+      }).filter(function(t){ return t.length > 0; }),
+      scriptureQueries: field === "scripture"
+        ? leaves.map(function(leaf){ return parseScriptureQuery(leaf.text); })
+            .filter(function(q){ return !!q; })
+        : []
+    };
+    if(field === "first"){
+      var expanded = [];
+      leaves.forEach(function(leaf){
+        [leaf.text].concat(kanjiYomiVariants(leaf.text)).forEach(function(form){
+          expanded.push(form.split("*").sort(function(a, b){ return b.length - a.length; })[0]);
+        });
+      });
+      compiled.highlightTerms = expanded.filter(function(t){ return t.length > 0; });
+    }
+  } else {
+    compiled = {
+      match: makeLegacyMatcher(field, raw),
+      highlightTerms: field === "first"
+        ? splitTerms(raw).reduce(function(acc, term){
+            return acc.concat([term].concat(kanjiYomiVariants(term)));
+          }, [])
+        : (field === "lit" || field === "author" || field === "composer")
+          ? splitTerms(raw)
+          : [raw],
+      scriptureQueries: field === "scripture" && parseScriptureQuery(raw)
+        ? [parseScriptureQuery(raw)] : []
+    };
+  }
+  _queryCache[field] = { raw:raw, compiled:compiled };
+  return compiled;
+}
+function fieldMatches(field, raw, r){
+  return compileFieldQuery(field, raw).match(r);
+}
+
 function matches(r){
   if(!state.books[r.book]) return false;
-  if(state.num && !numMatches(r.number, state.num)) return false;
-  if(state.tune){
-    if(!r.tune) return false;
-    if(normTune(r.tune).indexOf(normTune(state.tune)) < 0) return false;
-  }
+  if(state.num && !fieldMatches("num", state.num, r)) return false;
+  if(state.tune && !fieldMatches("tune", state.tune, r)) return false;
   if(state.meter){
     if(!r.meter) return false;
-    /* Manual meter input is a partial match; the 互換TUNE button sets
-       meterExact, requiring the whole normalized meter to be equal,
-       so 8787 does not pull in 8787D and the like. */
+    /* Manual meter input is a partial match (with operators, per
+       term); the 互換TUNE button sets meterExact, requiring the whole
+       normalized meter to be equal, so 8787 does not pull in 8787D
+       and the like. */
     if(state.meterExact){
       if(normMeter(r.meter) !== normMeter(state.meter)) return false;
-    } else if(meterSearchNorm(r.meter).indexOf(normMeter(state.meter)) < 0) return false;
+    } else if(!fieldMatches("meter", state.meter, r)) return false;
   }
-  if(state.first){
-    if(r._nf === undefined){
-      r._nf = normFirst(r.first);
-      r._ny = r.yomi ? normFirst(r.yomi) : "";
-      r._nya = r.yomiAlt ? normFirst(r.yomiAlt) : "";
-    }
-    var ft = firstQueryTerms();
-    for(var i=0;i<ft.length;i++){
-      var forms = ft[i].norm, ok = forms.length === 0;
-      for(var f=0;f<forms.length && !ok;f++){
-        if(r._nf.indexOf(forms[f]) >= 0 || r._ny.indexOf(forms[f]) >= 0 || r._nya.indexOf(forms[f]) >= 0) ok = true;
-      }
-      if(!ok) return false;
-    }
-  }
-  if(state.lit){
-    var nl = normText((r.lit||"") + " " + (r.genre||""));
-    var lt = splitTerms(state.lit);
-    for(var j=0;j<lt.length;j++){
-      var def = findDrill(SEASONS, lt[j]) || findDrill(GENRES, lt[j]);
-      if(def){ if(!drillMatches(r, def)) return false; }
-      else if(nl.indexOf(normText(lt[j])) < 0) return false;
-    }
-  }
+  if(state.first && !fieldMatches("first", state.first, r)) return false;
+  if(state.lit && !fieldMatches("lit", state.lit, r)) return false;
   if(state.audioOnly && !hasAudio(r)) return false;
   if(state.audioMax && !(audioHighestMidi(r) && audioHighestMidi(r) <= state.audioMax)) return false;
   if(state.season && !drillMatches(r, findDrill(SEASONS, state.season))) return false;
   if(state.genre && !drillMatches(r, findDrill(GENRES, state.genre))) return false;
-  if(state.author){
-    if(!r.author) return false;
-    var na = normComposer(r.author);
-    var at = splitTerms(state.author);
-    for(var a=0;a<at.length;a++){
-      if(na.indexOf(normComposer(at[a])) < 0) return false;
-    }
-  }
-  if(state.composer){
-    if(!r.composer) return false;
-    var nc = normComposer(r.composer);
-    var ct = splitTerms(state.composer);
-    for(var m=0;m<ct.length;m++){
-      if(nc.indexOf(normComposer(ct[m])) < 0) return false;
-    }
-  }
-  if(state.scripture){
-    if(!r.scripture) return false;
-    if(!scriptureMatches(r, currentScriptureQuery())) return false;
-  }
+  if(state.author && !fieldMatches("author", state.author, r)) return false;
+  if(state.composer && !fieldMatches("composer", state.composer, r)) return false;
+  if(state.scripture && !fieldMatches("scripture", state.scripture, r)) return false;
   return true;
 }
 /* Per-book fill counts for the fields that can be blank, computed from
@@ -1837,24 +2318,26 @@ function render(){
     return;
   }
 
-  var firstTerms = [];
-  firstQueryTerms().forEach(function(t){ firstTerms = firstTerms.concat(t.raw); });
-  var litTerms = splitTerms(state.lit);
+  var firstTerms = state.first ? compileFieldQuery("first", state.first).highlightTerms : [];
+  var litTerms = state.lit ? compileFieldQuery("lit", state.lit).highlightTerms : [];
   var classTerms = litTerms.slice();
   var seasonDef = state.season ? findDrill(SEASONS, state.season) : null;
   if(seasonDef) classTerms = classTerms.concat(seasonDef.terms);
   var genreDef = state.genre ? findDrill(GENRES, state.genre) : null;
   if(genreDef) classTerms = classTerms.concat(genreDef.terms);
-  var authorTerms = splitTerms(state.author);
-  var composerTerms = splitTerms(state.composer);
-  var scriptureQuery = state.scripture ? currentScriptureQuery() : null;
+  var authorTerms = state.author ? compileFieldQuery("author", state.author).highlightTerms : [];
+  var composerTerms = state.composer ? compileFieldQuery("composer", state.composer).highlightTerms : [];
+  var scriptureQuery = state.scripture ? compileFieldQuery("scripture", state.scripture).scriptureQueries : [];
+  var tuneTerms = state.tune ? compileFieldQuery("tune", state.tune).highlightTerms : [];
+  var meterTerms = state.meter ? compileFieldQuery("meter", state.meter).highlightTerms : [];
+  var numTerms = state.num ? compileFieldQuery("num", state.num).highlightTerms : [];
 
   var html = '<div class="result-list">';
   var shown = hits.slice(0, LIMIT);
   for(var k=0;k<shown.length;k++){
     var r = shown[k];
     html += '<article class="result">';
-    var noHtml = state.num ? highlightNum(r.number, state.num) : esc(r.number);
+    var noHtml = state.num ? highlightNum(r.number, numTerms) : esc(r.number);
     html += '<div class="result-top"><span class="book-name">' + esc(r.book) + '</span>' +
             '<span class="hymn-no"><small>No.</small>' + noHtml + '</span></div>';
     var firstHtml = state.first ? highlightText(r.first, firstTerms, normFirst) : esc(r.first);
@@ -1862,12 +2345,12 @@ function render(){
     var meta = "";
     if(r.tune){
       meta += '<span><span class="label">TUNENAME</span>' +
-              tuneLinksHtml(r.tune, state.tune) + '</span>';
+              tuneLinksHtml(r.tune, tuneTerms) + '</span>';
     }
     if(r.meter){
       var meterHtml = !state.meter ? esc(r.meter)
         : state.meterExact ? "<mark>" + esc(r.meter) + "</mark>"
-        : highlightMeter(r.meter, state.meter);
+        : highlightMeter(r.meter, meterTerms);
       meta += '<span class="meter"><span class="label">韻律</span><span class="meter-name">' + meterHtml + '</span></span>';
     }
     if(r.author){
