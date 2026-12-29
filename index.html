@@ -253,10 +253,11 @@
   .book-actions button:disabled{opacity:.45;cursor:default}
   .book-chips{display:flex;flex-wrap:wrap;gap:9px}
   .drill-chips{display:flex;flex-wrap:wrap;gap:7px}
-  .book-chip{
+  .field label.book-chip{
     display:inline-flex;align-items:center;gap:10px;cursor:pointer;
     border:1px solid var(--line-strong);border-radius:999px;
     padding:8px 15px 8px 12px;font-size:13.5px;line-height:1.35;
+    font-weight:400;letter-spacing:normal;margin-bottom:0;
     color:var(--ink-faint);background:var(--bg);
     transition:background-color .12s,border-color .12s,color .12s;
   }
@@ -265,11 +266,11 @@
     accent-color:var(--accent);
   }
   .book-chip .n{font-size:11.5px;color:var(--ink-faint);font-variant-numeric:tabular-nums;margin-left:3px}
-  .book-chip:has(input:checked){
+  .field label.book-chip:has(input:checked){
     background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:600;
   }
-  .book-chip:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
-  @media (prefers-reduced-motion:reduce){.book-chip{transition:none}}
+  .field label.book-chip:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.field label.book-chip{transition:none}}
   .drill-group + .drill-group{margin-top:14px}
   .drill-label{
     font-size:12.5px;font-weight:700;color:var(--ink-soft);
