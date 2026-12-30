@@ -46,6 +46,11 @@
    "count": 324
   },
   {
+   "name": "公教聖歌集 (1948年増補改訂版)",
+   "file": "data/books/kokyo-seikashu1948.csv",
+   "count": 279
+  },
+  {
    "name": "讃美歌第二編 (1967年版)",
    "file": "data/books/sanbika-dainihen1967.csv",
    "count": 259
@@ -117,5 +122,5 @@
   "現代仮名遣いの読み",
   "著作権"
  ],
- "total": 11716
+ "total": 11995
 }
