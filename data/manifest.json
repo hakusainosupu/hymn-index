@@ -86,6 +86,11 @@
    "count": 510
   },
   {
+   "name": "教会讃美歌 増補分冊1",
+   "file": "data/books/kyokai-sanbika-zouho1.csv",
+   "count": 54
+  },
+  {
    "name": "The Hymnal 1982",
    "file": "data/books/hymnal1982.csv",
    "count": 1016
@@ -112,5 +117,5 @@
   "現代仮名遣いの読み",
   "著作権"
  ],
- "total": 11662
+ "total": 11716
 }
