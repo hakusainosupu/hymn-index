@@ -18,7 +18,7 @@
   {
    "name": "聖公会聖歌集",
    "file": "data/books/seikokai-seikashu.csv",
-   "count": 580
+   "count": 772
   },
   {
    "name": "讃美歌 (1954年版)",
@@ -107,5 +107,5 @@
   "現代仮名遣いの読み",
   "著作権"
  ],
- "total": 10960
+ "total": 11152
 }
