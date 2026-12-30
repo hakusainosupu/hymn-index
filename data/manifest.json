@@ -6,11 +6,6 @@
    "count": 594
   },
   {
-   "name": "こどもさんびか改訂版",
-   "file": "data/books/kodomo-sanbika-kaiteiban.csv",
-   "count": 143
-  },
-  {
    "name": "讃美歌第二編 (1967年版)",
    "file": "data/books/sanbika-dainihen1967.csv",
    "count": 259
@@ -19,6 +14,11 @@
    "name": "讃美歌 (1954年版)",
    "file": "data/books/sanbika1954.csv",
    "count": 572
+  },
+  {
+   "name": "こどもさんびか改訂版",
+   "file": "data/books/kodomo-sanbika-kaiteiban.csv",
+   "count": 143
   },
   {
    "name": "讃美歌第二篇(1910)",
