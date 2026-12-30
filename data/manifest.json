@@ -1,24 +1,19 @@
 {
  "books": [
   {
-   "name": "聖歌 (総合版)",
-   "file": "data/books/seika-sogoban.csv",
-   "count": 819
-  },
-  {
-   "name": "新生讃美歌",
-   "file": "data/books/shinsei-sanbika.csv",
-   "count": 682
-  },
-  {
    "name": "讃美歌21",
    "file": "data/books/sanbika21.csv",
    "count": 594
   },
   {
-   "name": "聖公会聖歌集",
-   "file": "data/books/seikokai-seikashu.csv",
-   "count": 772
+   "name": "こどもさんびか改訂版",
+   "file": "data/books/kodomo-sanbika-kaiteiban.csv",
+   "count": 143
+  },
+  {
+   "name": "讃美歌第二編 (1967年版)",
+   "file": "data/books/sanbika-dainihen1967.csv",
+   "count": 259
   },
   {
    "name": "讃美歌 (1954年版)",
@@ -26,14 +21,64 @@
    "count": 572
   },
   {
+   "name": "讃美歌第二篇(1910)",
+   "file": "data/books/sanbika1910-dainipen.csv",
+   "count": 260
+  },
+  {
+   "name": "讃美歌1903年版第一篇",
+   "file": "data/books/sanbika1903-daiippen.csv",
+   "count": 485
+  },
+  {
+   "name": "新撰讃美歌",
+   "file": "data/books/shinsen-sanbika.csv",
+   "count": 289
+  },
+  {
+   "name": "聖公会聖歌集",
+   "file": "data/books/seikokai-seikashu.csv",
+   "count": 772
+  },
+  {
    "name": "古今聖歌集 (1959年版)",
    "file": "data/books/kokin-seikashu.csv",
    "count": 565
   },
   {
+   "name": "改訂古今聖歌集(1922)",
+   "file": "data/books/kaitei-kokin1922.csv",
+   "count": 530
+  },
+  {
+   "name": "聖公会讃美歌(1891)",
+   "file": "data/books/seikokai-sanbika1891.csv",
+   "count": 212
+  },
+  {
+   "name": "聖歌 (総合版)",
+   "file": "data/books/seika-sogoban.csv",
+   "count": 819
+  },
+  {
    "name": "新聖歌",
    "file": "data/books/shin-seika.csv",
    "count": 522
+  },
+  {
+   "name": "新生讃美歌",
+   "file": "data/books/shinsei-sanbika.csv",
+   "count": 682
+  },
+  {
+   "name": "教会讃美歌",
+   "file": "data/books/kyokai-sanbika.csv",
+   "count": 510
+  },
+  {
+   "name": "教会讃美歌 増補分冊1",
+   "file": "data/books/kyokai-sanbika-zouho1.csv",
+   "count": 54
   },
   {
    "name": "典礼聖歌",
@@ -49,51 +94,6 @@
    "name": "公教聖歌集 (1948年増補改訂版)",
    "file": "data/books/kokyo-seikashu1948.csv",
    "count": 279
-  },
-  {
-   "name": "讃美歌第二編 (1967年版)",
-   "file": "data/books/sanbika-dainihen1967.csv",
-   "count": 259
-  },
-  {
-   "name": "新撰讃美歌",
-   "file": "data/books/shinsen-sanbika.csv",
-   "count": 289
-  },
-  {
-   "name": "聖公会讃美歌(1891)",
-   "file": "data/books/seikokai-sanbika1891.csv",
-   "count": 212
-  },
-  {
-   "name": "讃美歌1903年版第一篇",
-   "file": "data/books/sanbika1903-daiippen.csv",
-   "count": 485
-  },
-  {
-   "name": "讃美歌第二篇(1910)",
-   "file": "data/books/sanbika1910-dainipen.csv",
-   "count": 260
-  },
-  {
-   "name": "改訂古今聖歌集(1922)",
-   "file": "data/books/kaitei-kokin1922.csv",
-   "count": 530
-  },
-  {
-   "name": "こどもさんびか改訂版",
-   "file": "data/books/kodomo-sanbika-kaiteiban.csv",
-   "count": 143
-  },
-  {
-   "name": "教会讃美歌",
-   "file": "data/books/kyokai-sanbika.csv",
-   "count": 510
-  },
-  {
-   "name": "教会讃美歌 増補分冊1",
-   "file": "data/books/kyokai-sanbika-zouho1.csv",
-   "count": 54
   },
   {
    "name": "The Hymnal 1982",
